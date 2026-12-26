@@ -28,6 +28,6 @@ Tests: `npm test`. Before launch, follow [docs/SECURITY.md](docs/SECURITY.md).
 
 - Menu and prices: `src/data/menu.ts` (then update the price list in `tests/menu.test.ts`)
 - Phone, address, hours, delivery fee text: `src/data/business.ts`
-- Photos: `public/images/<item id>.webp`
+- Photos: `public/images/<item id>.webp`. Page backgrounds: `public/images/bg-*.webp` and `plate.webp`
 
 Orders are stored in one file on the server, so the host needs a permanent disk. Hosts that wipe the disk will lose orders.

@@ -81,7 +81,7 @@ html {
 body {
   min-height: 100dvh;
   padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
-  background: var(--cream);
+  background: var(--cream) url("/images/bg-paper.webp") 0 0 / 600px;
   color: var(--forest);
   font-family: var(--font);
   font-size: var(--text-base);

@@ -200,3 +200,8 @@
 .items li strong {
   display: block;
 }
+
+/* No texture behind the orders. */
+:global(body):has(.page) {
+  background-image: none;
+}
