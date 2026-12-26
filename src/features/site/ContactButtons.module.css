@@ -1,20 +1,15 @@
 .contact {
-  position: fixed;
-  z-index: 9;
-  bottom: calc(16px + var(--bar-room, 0px) + env(safe-area-inset-bottom, 0px));
-  left: calc(16px + env(safe-area-inset-left, 0px));
   display: flex;
-  gap: 10px;
-  transition: bottom 200ms var(--ease);
+  flex: none;
+  gap: 4px;
+  padding: 6px 12px 6px 8px;
 }
 
 .contact a {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  /* Stands out over photos in both light and dark */
-  border: 2px solid var(--on-solid);
+  width: 44px;
+  height: 44px;
   transition: scale 160ms var(--ease);
 }
 
@@ -39,32 +34,10 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (min-width: 640px) {
   .contact {
-    transition: none;
-  }
-}
-
-/* Room so the buttons never cover the last line of the page. */
-:global(body):has(.contact) {
-  --contact-room: 68px;
-}
-
-@media (max-width: 767.98px) {
-  /* They would sit on top of the form. "Call" stays in the header. */
-  .contact[data-checkout] {
-    display: none;
-  }
-
-  :global(body):has(.contact[data-checkout]) {
-    --contact-room: 0px;
-  }
-}
-
-@media (min-width: 768px) {
-  .contact {
-    bottom: 24px;
-    left: 24px;
+    gap: 8px;
+    padding-right: 24px;
   }
 }
 

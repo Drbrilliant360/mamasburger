@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ContactButtons } from "@/features/site/ContactButtons";
 import type { Category } from "@/lib/types";
 import styles from "./CategoryBar.module.css";
 
@@ -9,7 +10,7 @@ const LINE = 0.35;
 
 export function CategoryBar({ categories }: { categories: Category[] }) {
   const [current, setCurrent] = useState(categories[0]?.id);
-  const scroller = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLElement>(null);
   const marked = useRef<HTMLDivElement>(null);
   /** The tapped category stays marked while the page is still moving to it. */
   const target = useRef<string | null>(null);
@@ -73,8 +74,8 @@ export function CategoryBar({ categories }: { categories: Category[] }) {
   }, [current]);
 
   return (
-    <nav className={styles.bar} aria-label="Menu categories">
-      <div ref={scroller} className={styles.scroller}>
+    <div className={styles.bar}>
+      <nav ref={scroller} className={styles.scroller} aria-label="Menu categories">
         <div className={styles.track}>
           <ul className={styles.list}>
             {categories.map((category) => (
@@ -101,7 +102,8 @@ export function CategoryBar({ categories }: { categories: Category[] }) {
             ))}
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+      <ContactButtons />
+    </div>
   );
 }
