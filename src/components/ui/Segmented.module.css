@@ -54,6 +54,10 @@
   transition: color var(--dur) ease;
 }
 
+.option:active input:not(:checked) + span {
+  background: rgb(16 59 21 / 0.14);
+}
+
 .option input:checked + span {
   color: var(--lemon);
 }

@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
+import { toast } from "@/components/ui/toast";
 import { api } from "@/features/shared/api";
 import { usePoll } from "@/features/shared/usePoll";
+import { statusLabel } from "@/features/shared/text";
 import type { OrderStatus, StaffOrder } from "@/lib/types";
 
 export function useActiveOrders(options: {
@@ -47,6 +49,7 @@ export function useActiveOrders(options: {
     if (result.ok) {
       const over = result.data.status === "completed" || result.data.status === "cancelled";
       setOrders((list) => list?.flatMap((o) => (o.id !== id ? [o] : over ? [] : [result.data])) ?? null);
+      toast(`Order ${result.data.number}: ${statusLabel(result.data.status, result.data.type).toLowerCase()}.`);
       return null;
     }
     if (result.code === "UNAUTHORIZED") {

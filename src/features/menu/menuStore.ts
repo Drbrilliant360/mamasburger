@@ -8,9 +8,11 @@ export interface LiveMenu {
   items: readonly MenuItem[];
   soldOut: ReadonlySet<string>;
   status: OpenStatus | null;
+  /** The last check for sold-out items and opening hours did not work. */
+  failed: boolean;
 }
 
-const initial: LiveMenu = { items: menuItems, soldOut: new Set(), status: null };
+const initial: LiveMenu = { items: menuItems, soldOut: new Set(), status: null, failed: false };
 let current = initial;
 const listeners = new Set<() => void>();
 
@@ -22,14 +24,22 @@ const subscribe = (listener: () => void) => {
 export const getMenu = () => current;
 export const useLiveMenu = () => useSyncExternalStore(subscribe, getMenu, () => initial);
 
+function publish(next: LiveMenu) {
+  current = next;
+  listeners.forEach((l) => l());
+}
+
 export async function refreshMenu(): Promise<boolean> {
   const result = await api<MenuResponse>("/api/menu");
-  if (!result.ok) return false;
-  current = {
+  if (!result.ok) {
+    if (!current.failed) publish({ ...current, failed: true });
+    return false;
+  }
+  publish({
     items: result.data.items,
     soldOut: new Set(result.data.items.filter((i) => i.soldOut).map((i) => i.id)),
     status: result.data.status,
-  };
-  listeners.forEach((l) => l());
+    failed: false,
+  });
   return true;
 }

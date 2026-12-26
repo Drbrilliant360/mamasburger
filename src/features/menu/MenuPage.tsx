@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Notice } from "@/components/ui/Notice";
 import { Segmented } from "@/components/ui/Segmented";
+import { toast } from "@/components/ui/toast";
 import { cart, useCart } from "@/features/cart/cartStore";
 import { CartBar } from "@/features/cart/CartBar";
 import { CartSheet } from "@/features/cart/CartSheet";
@@ -11,6 +12,7 @@ import { orderTypes } from "@/features/shared/text";
 import type { Category, MenuItem, OrderLineInput } from "@/lib/types";
 import { CategoryBar } from "./CategoryBar";
 import { ItemCard, type Tile } from "./ItemCard";
+import { MenuProblem } from "./MenuProblem";
 import { ItemSheet } from "./ItemSheet";
 import { useLiveMenu } from "./menuStore";
 import styles from "./MenuPage.module.css";
@@ -31,7 +33,6 @@ export function MenuPage({ categories, items, images }: { categories: Category[]
   const [cartOpen, setCartOpen] = useState(false);
   const [itemOpen, setItemOpen] = useState(false);
   const [editing, setEditing] = useState<Editing | null>(null);
-  const [announcement, setAnnouncement] = useState("");
 
   // Live prices and names win; the built-in list keeps the page complete before they arrive.
   const current = useMemo(() => {
@@ -60,7 +61,7 @@ export function MenuPage({ categories, items, images }: { categories: Category[]
 
   const add = (item: MenuItem, line: OrderLineInput, replaceKey?: string) => {
     cart.put(line, replaceKey);
-    setAnnouncement(replaceKey ? `${item.name} updated.` : `${line.quantity} ${item.name} added to your order.`);
+    toast(replaceKey ? `${item.name} updated.` : `${line.quantity} ${item.name} added to your order.`);
   };
 
   const closeItem = () => {
@@ -79,6 +80,12 @@ export function MenuPage({ categories, items, images }: { categories: Category[]
       {live.status?.open === false && (
         <div className={styles.closed}>
           <Notice tone="info">{live.status.label}. You can look around and fill your order now, then place it when we open.</Notice>
+        </div>
+      )}
+
+      {live.failed && (
+        <div className={styles.closed}>
+          <MenuProblem>We can&apos;t check what is sold out right now. You can still fill your order.</MenuProblem>
         </div>
       )}
 
@@ -108,10 +115,6 @@ export function MenuPage({ categories, items, images }: { categories: Category[]
           </ul>
         </section>
       ))}
-
-      <p className="visually-hidden" role="status">
-        {announcement}
-      </p>
 
       <CartBar count={count} total={total} onOpen={() => setCartOpen(true)} />
       <CartSheet open={cartOpen} onClose={() => setCartOpen(false)} onEdit={(item, row) => openItem(item, row)} />

@@ -244,3 +244,15 @@
     gap: 64px;
   }
 }
+
+.page .count {
+  margin-bottom: -8px;
+  font-size: var(--text-sm);
+}
+
+.boneStep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}

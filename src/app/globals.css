@@ -232,3 +232,9 @@ fieldset {
     }
   }
 }
+
+/* Anything else that can be tapped answers at once too. */
+a:not([class*="button"]):active,
+label:has(input):active {
+  opacity: 0.6;
+}

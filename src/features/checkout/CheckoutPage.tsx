@@ -1,12 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Field, TextAreaField } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { OptionRow } from "@/components/ui/OptionRow";
 import { Segmented } from "@/components/ui/Segmented";
+import { Bone, Loading } from "@/components/ui/Skeleton";
+import { toast } from "@/components/ui/toast";
 import { business } from "@/data/business";
 import { LineDetails } from "@/features/cart/LineDetails";
 import { cart, useCart } from "@/features/cart/cartStore";
@@ -28,11 +30,15 @@ export function CheckoutPage() {
     <div className={styles.page}>
       <h1 className={styles.title}>Checkout</h1>
       {!ready ? (
-        <p className={styles.waiting}>Loading your order…</p>
+        <Loading label="Loading your order">
+          <Bone height="3rem" />
+          <Bone width="12rem" height="1.5rem" />
+          <Bone height="3.25rem" />
+          <Bone height="3.25rem" />
+          <Bone height="3.25rem" />
+        </Loading>
       ) : placed ? (
-        <p className={styles.waiting} role="status">
-          Order placed. Opening your order…
-        </p>
+<Notice tone="success">Order placed. Opening your order…</Notice>
       ) : rows.length === 0 ? (
         <div className={styles.empty}>
           <p>Your order is empty. Add something from the menu first.</p>
@@ -57,6 +63,15 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
   const [errors, setErrors] = useState<Errors>({});
   const [problem, setProblem] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!sending) return;
+    const timer = setTimeout(() => setSlow(true), 4000);
+    return () => {
+      clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [sending]);
   const busy = useRef(false);
   const form = useRef<HTMLFormElement>(null);
 
@@ -148,6 +163,7 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
       else forgetDetails();
       finishAttempt();
       onPlaced();
+      toast("Thank you! Your order is placed.");
       cart.clear();
       router.replace(`/order/${encodeURIComponent(result.data.token)}`);
     } finally {
@@ -208,7 +224,10 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
           name="remember"
           checked={remember}
           onChange={() => {
-            if (remember) forgetDetails();
+            if (remember) {
+              forgetDetails();
+              if (saved.remembered) toast("Your saved details are deleted from this device.");
+            }
             setRemember(!remember);
           }}
           label="Remember my details on this device"
@@ -260,6 +279,12 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
             Place order · <span className={styles.price}>{formatTsh(total)}</span>
           </span>
         </Button>
+        <p className={styles.sending} role="status">
+          {sending &&
+            (slow
+              ? "Still sending. Your internet may be slow. Please keep this page open."
+              : "Sending your order to the kitchen…")}
+        </p>
       </section>
     </form>
   );

@@ -87,6 +87,11 @@
   font-weight: 500;
 }
 
+.row:active:not(.disabled) {
+  background: rgb(247 234 72 / 0.5);
+  transition-duration: 0ms;
+}
+
 .disabled {
   color: var(--forest-soft);
   cursor: not-allowed;

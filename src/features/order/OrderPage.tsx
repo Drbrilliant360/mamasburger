@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/ui/Notice";
+import { toast } from "@/components/ui/toast";
 import { business } from "@/data/business";
 import { LineDetails } from "@/features/cart/LineDetails";
 import { api } from "@/features/shared/api";
@@ -12,6 +13,7 @@ import { totalLabel } from "@/features/shared/text";
 import { usePoll } from "@/features/shared/usePoll";
 import { formatTsh } from "@/lib/pricing";
 import type { PublicOrder } from "@/lib/types";
+import { OrderSkeleton } from "./OrderSkeleton";
 import { StatusSteps, statusMessage } from "./StatusSteps";
 import styles from "./OrderPage.module.css";
 
@@ -22,6 +24,7 @@ export function OrderPage({ token }: { token: string }) {
   const [order, setOrder] = useState<PublicOrder | null>(null);
   const [missing, setMissing] = useState(false);
   const [stale, setStale] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   /** Goes up with every cancel, so an older poll answer cannot undo what is on screen. */
   const version = useRef(0);
 
@@ -58,15 +61,29 @@ export function OrderPage({ token }: { token: string }) {
     );
   }
 
+  if (!order && !stale) return <OrderSkeleton />;
+
   if (!order) {
     return (
       <div className={styles.page}>
         <h1 className={styles.title}>Your order</h1>
-        {stale ? (
-          <Notice tone="error">We can&apos;t load your order right now. Check your internet connection. We keep trying.</Notice>
-        ) : (
-          <p role="status">Loading your order…</p>
-        )}
+        <Notice tone="error">We can&apos;t load your order right now. Check your internet connection. We keep trying.</Notice>
+        <div className={styles.contact}>
+          <Button
+            variant="primary"
+            loading={retrying}
+            onClick={async () => {
+              setRetrying(true);
+              await load();
+              setRetrying(false);
+            }}
+          >
+            Try again
+          </Button>
+          <ButtonLink variant="outline" href={`tel:${business.phone}`}>
+            <Icon name="phone" size={20} /> Call us
+          </ButtonLink>
+        </div>
       </div>
     );
   }
@@ -155,6 +172,7 @@ function CancelOrder(props: { path: string; onAnswer: (order: PublicOrder) => vo
     const result = await api<PublicOrder>(`${props.path}/cancel`, { method: "POST" });
     setSending(false);
     if (result.ok) {
+      toast("Your order is cancelled.");
       props.onAnswer(result.data);
       return;
     }

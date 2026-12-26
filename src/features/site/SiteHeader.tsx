@@ -7,6 +7,7 @@ import { Logo } from "@/components/ui/Logo";
 import { business } from "@/data/business";
 import { refreshMenu, useLiveMenu } from "@/features/menu/menuStore";
 import { hoursRows } from "@/features/shared/contact";
+import { OfflineNotice } from "./OfflineNotice";
 import styles from "./SiteHeader.module.css";
 
 const usualHours = hoursRows().find((row) => row.time !== "Closed");
@@ -39,6 +40,7 @@ export function SiteHeader() {
           <span className={styles.call}>Call</span>
         </a>
       </div>
+      <OfflineNotice />
     </header>
   );
 }

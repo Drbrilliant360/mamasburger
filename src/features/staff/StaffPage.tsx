@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Segmented } from "@/components/ui/Segmented";
+import { toast } from "@/components/ui/toast";
 import { api } from "@/features/shared/api";
 import { DoneOrders } from "./DoneOrders";
 import { ItemsTab } from "./ItemsTab";
@@ -18,6 +19,7 @@ export function StaffPage() {
   /** null until the first answer shows whether this device is logged in. */
   const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
   const [tab, setTab] = useState<Tab>("active");
+  const [leaving, setLeaving] = useState(false);
   const alerts = useAlerts();
   const logOut = () => setLoggedIn(false);
   const board = useActiveOrders({
@@ -48,9 +50,15 @@ export function StaffPage() {
           </Button>
           <Button
             variant="text"
+            loading={leaving}
             onClick={async () => {
+              setLeaving(true);
               const result = await api("/api/staff/logout", { method: "POST" });
-              if (result.ok) logOut();
+              setLeaving(false);
+              if (result.ok) {
+                logOut();
+                toast("You are logged out.");
+              } else toast(`You are still logged in. ${result.message}`, "error");
             }}
           >
             Log out

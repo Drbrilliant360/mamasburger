@@ -1,0 +1,22 @@
+.shapes {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.bone {
+  display: block;
+  max-width: 100%;
+  background: rgb(16 59 21 / 0.13);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shapes {
+    animation: breathe 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}

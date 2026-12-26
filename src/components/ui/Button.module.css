@@ -116,30 +116,40 @@
   text-decoration: none;
 }
 
-/* The label stays readable and nothing changes size: a bar runs along the bottom edge. */
-.loading {
+/* A spinner takes the label's place. The label keeps its room, so nothing changes size. */
+.loading,
+.button:has([data-pending]) {
   position: relative;
-  overflow: hidden;
+  color: transparent !important;
   cursor: progress;
 }
 
-.loading::after {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 40%;
-  height: 4px;
-  background: currentColor;
-  content: "";
-  animation: run 1s linear infinite;
+/* Not the dark hover colour: the spinner must stay visible. */
+.button:has([data-pending]) {
+  background: none !important;
 }
 
-@keyframes run {
-  from {
-    transform: translateX(-100%);
-  }
+.primary:has([data-pending]) {
+  background: var(--lemon) !important;
+}
+
+.loading::after,
+.button:has([data-pending])::after {
+  position: absolute;
+  inset: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: auto;
+  border: 3px solid rgb(16 59 21 / 0.25);
+  border-top-color: var(--forest);
+  border-radius: 50%;
+  content: "";
+  animation: spin 650ms linear infinite;
+}
+
+@keyframes spin {
   to {
-    transform: translateX(250%);
+    transform: rotate(1turn);
   }
 }
 
@@ -150,8 +160,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loading::after {
-    width: 100%;
+  .loading::after,
+  .button:has([data-pending])::after {
     animation: pulse 1.6s ease-in-out infinite;
   }
 }

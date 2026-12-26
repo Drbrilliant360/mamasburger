@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { cx } from "./cx";
+import { LinkPending } from "./LinkPending";
 import styles from "./Button.module.css";
 
 interface Look {
@@ -61,6 +62,7 @@ export function ButtonLink({ variant, size, full, loading, className, children, 
       onClick={handleClick}
     >
       {children}
+      <LinkPending />
     </Link>
   );
 }

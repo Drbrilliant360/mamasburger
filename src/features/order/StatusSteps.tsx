@@ -29,19 +29,26 @@ export function StatusSteps({ status, type }: { status: OrderStatus; type: Order
   const list = steps[type];
   const at = list.indexOf(status);
   return (
-    <ol className={styles.steps}>
-      {list.map((step, index) => {
-        const done = index < at || status === "completed";
-        return (
-          <li key={step} data-state={done ? "done" : index === at ? "current" : "next"} aria-current={index === at ? "step" : undefined}>
-            <span className={styles.dot}>{done && <Icon name="check" size={16} />}</span>
-            <span>
-              {statusLabel(step, type)}
-              {done && <span className="visually-hidden"> (done)</span>}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
+    <>
+      {status !== "completed" && (
+        <p className={styles.count}>
+          Step {at + 1} of {list.length}
+        </p>
+      )}
+      <ol className={styles.steps}>
+        {list.map((step, index) => {
+          const done = index < at || status === "completed";
+          return (
+            <li key={step} data-state={done ? "done" : index === at ? "current" : "next"} aria-current={index === at ? "step" : undefined}>
+              <span className={styles.dot}>{done && <Icon name="check" size={16} />}</span>
+              <span>
+                {statusLabel(step, type)}
+                {done && <span className="visually-hidden"> (done)</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </>
   );
 }

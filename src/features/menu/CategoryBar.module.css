@@ -76,6 +76,10 @@
   }
 }
 
+.link:active {
+  background: var(--lemon);
+}
+
 .link:focus-visible {
   outline-offset: -4px;
 }
