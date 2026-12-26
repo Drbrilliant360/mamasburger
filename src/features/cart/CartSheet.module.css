@@ -8,6 +8,10 @@
   padding-block: 16px;
 }
 
+.row:first-child {
+  padding-top: 4px;
+}
+
 .row + .row {
   border-top: 1px solid var(--forest);
 }
@@ -59,12 +63,4 @@
 .fee {
   margin: 0;
   font-size: var(--text-sm);
-}
-
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }

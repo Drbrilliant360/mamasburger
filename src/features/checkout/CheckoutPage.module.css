@@ -27,12 +27,14 @@
 
 .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
 }
 
 .details,
 .group {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 20px;
   min-width: 0;
@@ -56,6 +58,7 @@
 
 .summary {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 16px;
   min-width: 0;
@@ -72,6 +75,7 @@
 
 .lines {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin: 0;
   padding: 0;
@@ -80,6 +84,7 @@
 
 .lines li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   justify-items: stretch;
 }
@@ -100,6 +105,14 @@
 
 .pay {
   margin: 0;
+}
+
+.price {
+  white-space: nowrap;
+}
+
+.summary > button {
+  padding-inline: 12px;
 }
 
 @media (min-width: 640px) {

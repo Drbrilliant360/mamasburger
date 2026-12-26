@@ -37,7 +37,7 @@ export function StatusSteps({ status, type }: { status: OrderStatus; type: Order
             <span className={styles.dot}>{done && <Icon name="check" size={16} />}</span>
             <span>
               {statusLabel(step, type)}
-              {done && <span className={styles.hidden}> (done)</span>}
+              {done && <span className="visually-hidden"> (done)</span>}
             </span>
           </li>
         );

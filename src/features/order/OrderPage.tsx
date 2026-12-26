@@ -47,9 +47,9 @@ export function OrderPage({ token }: { token: string }) {
         <h1 className={styles.title}>We can&apos;t find this order</h1>
         <p>Check that you opened the full link. If you ordered with us, call {business.phoneDisplay} and we will help.</p>
         <div className={styles.contact}>
-          <a className={styles.action} href={`tel:${business.phone}`}>
+          <ButtonLink variant="outline" href={`tel:${business.phone}`}>
             <Icon name="phone" size={20} /> Call us
-          </a>
+          </ButtonLink>
           <ButtonLink href="/" variant="outline">
             See the menu
           </ButtonLink>
@@ -112,17 +112,17 @@ export function OrderPage({ token }: { token: string }) {
           <section>
             <h2>Need help?</h2>
             <div className={styles.contact}>
-              <a className={styles.action} href={`tel:${business.phone}`}>
+              <ButtonLink variant="outline" href={`tel:${business.phone}`}>
                 <Icon name="phone" size={20} /> Call us
-              </a>
-              <a
-                className={styles.action}
+              </ButtonLink>
+              <ButtonLink
+                variant="outline"
                 href={restaurantWhatsapp(`Hi Big Mamma's Burger, I have a question about order ${order.number}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <Icon name="whatsapp" size={20} /> WhatsApp
-              </a>
+              </ButtonLink>
             </div>
             {order.canCancel && (
               <CancelOrder

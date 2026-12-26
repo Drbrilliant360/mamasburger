@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import type { Category } from "@/lib/types";
 import styles from "./CategoryBar.module.css";
 
-/** A section counts as current once its top passes this line below the sticky bar. */
-const LINE = 120;
+/** A section counts as current once its top passes this far down the screen. */
+const LINE = 0.35;
 
 export function CategoryBar({ categories }: { categories: Category[] }) {
   const [current, setCurrent] = useState(categories[0]?.id);
@@ -23,7 +23,7 @@ export function CategoryBar({ categories }: { categories: Category[] }) {
       let found = categories[0]?.id;
       for (const { id } of categories) {
         const top = document.getElementById(id)?.getBoundingClientRect().top;
-        if (top !== undefined && top <= LINE) found = id;
+        if (top !== undefined && top <= window.innerHeight * LINE) found = id;
       }
       setCurrent(found);
     };

@@ -53,7 +53,7 @@ export function ItemCard(props: {
           <p className={styles.price}>
             {varies && <span className={styles.from}>from </span>}
             {formatTsh(price)}
-            {inCart > 0 && <span className={styles.inCart}>{inCart} in your order</span>}
+            {inCart > 0 && <span className={styles.inCart}>{inCart} in order</span>}
           </p>
           {!soldOut && (
             <Button
@@ -62,7 +62,7 @@ export function ItemCard(props: {
               onClick={hasOptions ? props.onChoose : props.onAdd}
               aria-haspopup={hasOptions ? "dialog" : undefined}
             >
-              Add<span className={styles.hidden}> {item.name}</span>
+              Add<span className="visually-hidden"> {item.name}</span>
             </Button>
           )}
         </div>

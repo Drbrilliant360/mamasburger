@@ -1,5 +1,6 @@
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 20px;
   max-width: var(--container);
@@ -25,6 +26,7 @@
 .layout,
 .side {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 32px;
   min-width: 0;
@@ -32,6 +34,7 @@
 
 .status {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 20px;
   justify-items: start;
@@ -96,6 +99,7 @@
 
 .side section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -107,6 +111,7 @@
 
 .lines {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin: 0;
   padding: 0;
@@ -132,22 +137,8 @@
   gap: 12px;
 }
 
-.action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  padding-inline: 20px;
-  border: 1px solid var(--forest);
-  color: var(--forest);
-  font-weight: 500;
-  letter-spacing: var(--track-ui);
-  text-decoration: none;
-}
-
-.action:hover {
-  text-decoration: underline;
+.contact > * {
+  padding-inline: 18px;
 }
 
 .cancel {
@@ -158,14 +149,6 @@
 
 .cancel p {
   margin-bottom: 12px;
-}
-
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 
 @media (min-width: 640px) {

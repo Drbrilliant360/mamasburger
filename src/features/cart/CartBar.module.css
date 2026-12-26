@@ -7,6 +7,10 @@
   background: var(--cream);
 }
 
+.bar button {
+  padding-inline: 20px;
+}
+
 .content {
   display: flex;
   flex: 1;
@@ -27,9 +31,12 @@
 }
 
 @media (max-width: 359px) {
-  .content {
-    gap: 6px;
-    font-size: 0.875rem;
+  .bar button {
+    padding-inline: 12px;
+  }
+
+  .content svg {
+    display: none;
   }
 }
 

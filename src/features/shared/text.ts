@@ -1,7 +1,6 @@
 import type { OrderStatus, OrderType } from "@/lib/types";
 
 export const totalLabel = (type: OrderType) => (type === "delivery" ? "Food total" : "Total");
-export const itemCount = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
 
 export function statusLabel(status: OrderStatus, type: OrderType): string {
   switch (status) {

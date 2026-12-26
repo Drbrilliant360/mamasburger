@@ -29,14 +29,16 @@
   margin: 0;
 }
 
-.hours div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 16px;
-}
+@media (min-width: 380px) {
+  .hours {
+    grid-template-columns: max-content auto;
+    column-gap: 20px;
+    justify-content: start;
+  }
 
-.hours dt {
-  min-width: 10.5rem;
+  .hours div {
+    display: contents;
+  }
 }
 
 .hours dd {

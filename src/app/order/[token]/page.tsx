@@ -11,7 +11,7 @@ export default async function Page({ params }: { params: Promise<{ token: string
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main">
         <OrderPage token={token} />
       </main>
       <SiteFooter />

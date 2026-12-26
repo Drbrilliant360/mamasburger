@@ -52,8 +52,10 @@ export function ItemSheet(props: {
         <div className={styles.footer}>
           <Stepper value={quantity} min={1} max={MAX_QUANTITY} onChange={setQuantity} label={`Quantity of ${item.name}`} />
           <Button variant="primary" size="lg" full disabled={!priced.ok} onClick={() => onSave(choice)}>
-            {line ? "Update" : "Add to order"}
-            {priced.ok && ` · ${formatTsh(priced.line.lineTotal)}`}
+            <span>
+              {line ? "Update" : "Add to order"} ·{" "}
+              {priced.ok && <span className={styles.price}>{formatTsh(priced.line.lineTotal)}</span>}
+            </span>
           </Button>
         </div>
       }

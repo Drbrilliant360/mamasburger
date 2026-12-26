@@ -50,6 +50,7 @@ const config: NextConfig = {
   // Lets several builds run side by side without sharing a folder.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  agentRules: false,
   serverExternalPackages: ["better-sqlite3"],
   // Only our own photos, by plain names. Any other address would be fetched and written to the log as typed,
   // line breaks included, so a stranger could forge log entries.

@@ -109,7 +109,7 @@ export function MenuPage({ categories, items, images }: { categories: Category[]
         </section>
       ))}
 
-      <p className={styles.hidden} role="status">
+      <p className="visually-hidden" role="status">
         {announcement}
       </p>
 

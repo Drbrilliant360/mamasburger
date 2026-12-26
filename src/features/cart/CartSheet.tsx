@@ -98,11 +98,11 @@ export function CartSheet(props: { open: boolean; onClose: () => void; onEdit: (
                   />
                   {item && (
                     <Button variant="text" onClick={() => props.onEdit(item, row)}>
-                      Edit<span className={styles.hidden}> {row.priced.name}</span>
+                      Edit<span className="visually-hidden"> {row.priced.name}</span>
                     </Button>
                   )}
                   <Button variant="text" onClick={() => remove(row)}>
-                    Remove<span className={styles.hidden}> {row.priced.name}</span>
+                    Remove<span className="visually-hidden"> {row.priced.name}</span>
                   </Button>
                 </div>
               </li>

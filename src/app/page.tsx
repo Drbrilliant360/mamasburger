@@ -22,7 +22,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: restaurantJsonLd() }} />
       <SiteHeader />
-      <main>
+      <main id="main">
         <Hero />
         <MenuPage categories={categories} items={menuItems} images={itemImages()} />
       </main>

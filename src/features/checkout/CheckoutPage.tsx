@@ -89,7 +89,7 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
         return;
       case "INVALID": {
         const known = detailNames.filter((name) => failure.fields[name]);
-        setProblem(known.length > 0 ? null : failure.message);
+        setProblem(failure.fields.lines ?? (known.length > 0 ? null : failure.message));
         if (known.length > 0) showErrors(Object.fromEntries(known.map((name) => [name, failure.fields[name]])));
         return;
       }
@@ -256,7 +256,9 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
         {problem && <Notice tone="error">{problem}</Notice>}
 
         <Button type="submit" variant="primary" size="lg" full loading={sending}>
-          Place order · {formatTsh(total)}
+          <span>
+            Place order · <span className={styles.price}>{formatTsh(total)}</span>
+          </span>
         </Button>
       </section>
     </form>

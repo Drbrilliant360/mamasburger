@@ -1,0 +1,79 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { Segmented } from "@/components/ui/Segmented";
+import { api } from "@/features/shared/api";
+import { DoneOrders } from "./DoneOrders";
+import { ItemsTab } from "./ItemsTab";
+import { LoginForm } from "./LoginForm";
+import { OrderBoard } from "./OrderBoard";
+import { useActiveOrders } from "./useActiveOrders";
+import { useAlerts } from "./useAlerts";
+import styles from "./Staff.module.css";
+
+type Tab = "active" | "done" | "items";
+
+export function StaffPage() {
+  /** null until the first answer shows whether this device is logged in. */
+  const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
+  const [tab, setTab] = useState<Tab>("active");
+  const alerts = useAlerts();
+  const logOut = () => setLoggedIn(false);
+  const board = useActiveOrders({
+    enabled: loggedIn !== false,
+    onLoggedIn: () => setLoggedIn(true),
+    onLoggedOut: logOut,
+    onNewOrders: alerts.ring,
+  });
+
+  if (loggedIn === false) {
+    return (
+      <main id="main" className={styles.page}>
+        <LoginForm onLoggedIn={() => setLoggedIn(null)} />
+      </main>
+    );
+  }
+
+  const waiting = board.orders?.filter((o) => o.status === "placed").length ?? 0;
+
+  return (
+    <main id="main" className={styles.page}>
+      <title>{waiting > 0 ? `(${waiting}) New orders` : "Staff orders"}</title>
+      <header className={styles.header}>
+        <h1>Orders</h1>
+        <div className={styles.tools}>
+          <Button variant="outline" onClick={alerts.toggle}>
+            {alerts.on ? "Turn off sound" : "Turn on sound"}
+          </Button>
+          <Button
+            variant="text"
+            onClick={async () => {
+              const result = await api("/api/staff/logout", { method: "POST" });
+              if (result.ok) logOut();
+            }}
+          >
+            Log out
+          </Button>
+        </div>
+      </header>
+
+      {!alerts.on && <p className={styles.hint}>Turn on sound to hear when a new order comes in. Keep this page open.</p>}
+
+      <Segmented
+        label="Show"
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: "active", label: board.orders ? `Active (${board.orders.length})` : "Active" },
+          { value: "done", label: "Done" },
+          { value: "items", label: "Items" },
+        ]}
+      />
+
+      {tab === "active" && <OrderBoard board={board} />}
+      {tab === "done" && <DoneOrders onLoggedOut={logOut} />}
+      {tab === "items" && <ItemsTab onLoggedOut={logOut} />}
+    </main>
+  );
+}

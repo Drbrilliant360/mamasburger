@@ -6,7 +6,7 @@
   background: var(--cream);
 }
 
-.list {
+.bar .list {
   display: flex;
   gap: 4px;
   margin: 0;
@@ -49,7 +49,7 @@
 }
 
 @media (min-width: 640px) {
-  .list {
+  .bar .list {
     padding-inline: 20px;
   }
 
