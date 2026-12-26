@@ -6,18 +6,49 @@
   background: var(--cream);
 }
 
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.track {
+  position: relative;
+  width: max-content;
+}
+
 .bar .list {
   display: flex;
   gap: 4px;
   margin: 0;
   padding: 6px 12px;
-  overflow-x: auto;
   list-style: none;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
 }
 
-.list::-webkit-scrollbar {
+.bar .marked {
+  position: absolute;
+  inset: 0;
+  background: var(--forest);
+  /* Hidden until it is placed */
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+
+.marked .link {
+  color: var(--lemon);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroller {
+    scroll-behavior: smooth;
+  }
+
+  .marked[data-placed] {
+    transition: clip-path 220ms var(--ease);
+  }
+}
+
+.scroller::-webkit-scrollbar {
   display: none;
 }
 
@@ -33,19 +64,31 @@
   letter-spacing: var(--track-ui);
   text-decoration: none;
   text-transform: uppercase;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   white-space: nowrap;
 }
 
-.link:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration: underline;
+  }
 }
 
 .link:focus-visible {
   outline-offset: -4px;
 }
 
-.link[aria-current] {
-  border-color: var(--forest);
+@media (forced-colors: active) {
+  .link[aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+
+  .marked {
+    display: none;
+  }
 }
 
 @media (min-width: 640px) {

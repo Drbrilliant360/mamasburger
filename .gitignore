@@ -7,3 +7,5 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 test-results/
+# Written by the Next.js dev server
+/AGENTS.md

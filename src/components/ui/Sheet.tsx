@@ -4,6 +4,7 @@ import { memo, useEffect, useId, useLayoutEffect, useRef, useState, type MouseEv
 import { cx } from "./cx";
 import { Icon } from "./Icon";
 import styles from "./Sheet.module.css";
+import { useSwipeDown } from "./useSwipeDown";
 
 export interface SheetProps {
   open: boolean;
@@ -16,6 +17,7 @@ export interface SheetProps {
 
 interface PanelProps extends Pick<SheetProps, "title" | "children" | "footer" | "onClose"> {
   titleId: string;
+  swipe: ReturnType<typeof useSwipeDown>["handlers"];
   frozen: boolean;
 }
 
@@ -24,10 +26,10 @@ interface PanelProps extends Pick<SheetProps, "title" | "children" | "footer" | 
  * the moment it closes the sheet, and the sheet must not go blank on its way out.
  */
 const Panel = memo(
-  function Panel({ title, children, footer, onClose, titleId }: PanelProps) {
+  function Panel({ title, children, footer, onClose, titleId, swipe }: PanelProps) {
     return (
       <>
-        <header className={styles.header}>
+        <header className={styles.header} {...swipe}>
           <h2 id={titleId} className={styles.title}>
             {title}
           </h2>
@@ -81,6 +83,9 @@ export function Sheet({ open, onClose, title, children, footer, side = "bottom" 
   const pressedOutside = useRef(false);
   const titleId = useId();
 
+  const swipe = useSwipeDown(dialogRef, onClose);
+  const resetSwipe = swipe.reset;
+
   // `present` outlives `open` until the exit finishes. `session` gives each opening fresh content state.
   const [{ wasOpen, present, session, shownSide }, setState] = useState({
     wasOpen: open,
@@ -103,6 +108,7 @@ export function Sheet({ open, onClose, title, children, footer, side = "bottom" 
 
     if (open) {
       dialog.removeAttribute("data-closing");
+      resetSwipe();
       if (!dialog.open) dialog.showModal();
       return lockScroll();
     }
@@ -130,7 +136,7 @@ export function Sheet({ open, onClose, title, children, footer, side = "bottom" 
     return () => {
       reopened = true;
     };
-  }, [open]);
+  }, [open, resetSwipe]);
 
   // If the parent removes the sheet while it is open, close it first so focus still returns.
   useLayoutEffect(() => {
@@ -176,7 +182,7 @@ export function Sheet({ open, onClose, title, children, footer, side = "bottom" 
       onClick={handleClick}
     >
       {present && (
-        <Panel key={session} titleId={titleId} title={title} footer={footer} onClose={onClose} frozen={!open}>
+        <Panel key={session} titleId={titleId} title={title} footer={footer} onClose={onClose} swipe={swipe.handlers} frozen={!open}>
           {children}
         </Panel>
       )}

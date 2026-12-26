@@ -80,7 +80,9 @@ export function OrderPage({ token }: { token: string }) {
       <div className={styles.layout}>
         <section className={styles.status} aria-label="Order status">
           <p className={styles.message} role="status">
-            {statusMessage(order)}
+            <span key={order.status} className={`appear ${styles.words}`}>
+              {statusMessage(order)}
+            </span>
           </p>
           {order.status !== "cancelled" && <StatusSteps status={order.status} type={order.type} />}
           {order.status === "placed" && order.type === "delivery" && <p>{business.deliveryFeeText}</p>}

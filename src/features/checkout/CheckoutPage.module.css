@@ -108,6 +108,7 @@
 }
 
 .price {
+  text-transform: none;
   white-space: nowrap;
 }
 

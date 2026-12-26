@@ -80,7 +80,57 @@
   font-weight: 400;
 }
 
+/* "Add" and the tick share one place, so the button keeps its size. */
+.label {
+  display: grid;
+  place-items: center;
+}
+
+.label > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 180ms var(--ease),
+    filter 180ms var(--ease),
+    scale 180ms var(--ease);
+}
+
+.label:not([data-added]) > :last-child,
+.label[data-added] > :first-child {
+  filter: blur(2px);
+  opacity: 0;
+}
+
+/* The photo answers the tap and the pointer; the card itself stays still. */
+.photo {
+  transition: scale 160ms var(--ease);
+}
+
+.photo img {
+  transition: scale 250ms var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .label:not([data-added]) > :last-child,
+  .label[data-added] > :first-child {
+    scale: 0.9;
+  }
+
+  .card:has(.stretched:active) .photo {
+    scale: 0.97;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card:has(.stretched):hover .photo img {
+      scale: 1.03;
+    }
+  }
+}
+
 /* Tapping anywhere on a card with choices opens them. */
+.stretched {
+  --press: none;
+}
+
 .stretched::after {
   position: absolute;
   z-index: 1;

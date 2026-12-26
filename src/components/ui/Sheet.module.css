@@ -122,8 +122,32 @@
 }
 
 @media (max-width: 767.98px) {
+  /* Covers the gap when the sheet is pulled up a little */
+  .sheet {
+    box-shadow: 0 2rem 0 var(--cream);
+  }
+
+  /* The whole header is the handle: pull it down to close */
   .header {
+    position: relative;
+    padding-top: var(--space-5);
     padding-left: var(--space-4);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .header::before {
+    position: absolute;
+    top: 0.625rem;
+    left: 50%;
+    width: 2.5rem;
+    height: 4px;
+    margin-left: -1.25rem;
+    background: var(--forest);
+    opacity: 0.35;
+    content: "";
   }
 
   .body,

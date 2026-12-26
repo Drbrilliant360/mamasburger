@@ -45,8 +45,10 @@
   white-space: nowrap;
 }
 
-.phone:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .phone:hover {
+    text-decoration: underline;
+  }
 }
 
 .number {

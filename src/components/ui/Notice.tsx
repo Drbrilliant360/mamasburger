@@ -12,7 +12,7 @@ export function Notice({
   ...rest
 }: { tone?: "info" | "error" | "success" } & ComponentProps<"div">) {
   return (
-    <div role={tone === "error" ? "alert" : "status"} {...rest} className={cx(styles.notice, styles[tone], className)}>
+    <div role={tone === "error" ? "alert" : "status"} {...rest} className={cx("appear", styles.notice, styles[tone], className)}>
       <Icon name={icons[tone]} size={22} />
       <div className={styles.body}>{children}</div>
     </div>

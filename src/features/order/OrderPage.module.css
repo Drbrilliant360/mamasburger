@@ -71,8 +71,29 @@
   left: 13px;
   width: 2px;
   height: calc(100% - 28px);
+  background: var(--line);
+  content: "";
+}
+
+/* Fills down to a step when the order gets there. */
+.steps li + li::after {
+  position: absolute;
+  bottom: calc(50% + 14px);
+  left: 13px;
+  width: 2px;
+  height: calc(100% - 28px);
   background: var(--forest);
   content: "";
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.steps li:not([data-state="next"])::after {
+  transform: none;
+}
+
+.words {
+  display: block;
 }
 
 .steps li[data-state="current"] {
@@ -86,6 +107,61 @@
   width: 28px;
   height: 28px;
   border: 2px solid var(--forest);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.dot svg {
+  transition:
+    opacity 200ms var(--ease),
+    scale 200ms var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .steps li + li::after {
+    transition: transform 280ms var(--ease);
+  }
+
+  /* The step lights up as the line reaches it. */
+  [data-state="current"] .dot {
+    transition-delay: 160ms;
+  }
+
+  /* The first look at a new order: the steps arrive one after another. */
+  .steps li {
+    transition:
+      opacity 280ms var(--ease),
+      translate 280ms var(--ease);
+  }
+
+  .steps li:nth-child(2) {
+    transition-delay: 50ms;
+  }
+
+  .steps li:nth-child(3) {
+    transition-delay: 90ms;
+  }
+
+  .steps li:nth-child(4) {
+    transition-delay: 120ms;
+  }
+
+  .steps li:nth-child(5) {
+    transition-delay: 145ms;
+  }
+
+  @starting-style {
+    .steps li {
+      opacity: 0;
+      translate: 0 8px;
+    }
+
+    .dot svg {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
 }
 
 [data-state="done"] .dot {

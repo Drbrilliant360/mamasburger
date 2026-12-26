@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Category } from "@/lib/types";
 import styles from "./CategoryBar.module.css";
 
@@ -9,7 +9,8 @@ const LINE = 0.35;
 
 export function CategoryBar({ categories }: { categories: Category[] }) {
   const [current, setCurrent] = useState(categories[0]?.id);
-  const list = useRef<HTMLUListElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const marked = useRef<HTMLDivElement>(null);
   /** The tapped category stays marked while the page is still moving to it. */
   const target = useRef<string | null>(null);
 
@@ -44,7 +45,7 @@ export function CategoryBar({ categories }: { categories: Category[] }) {
 
   // Keep the marked category in view by moving the bar only, never the page.
   useEffect(() => {
-    const bar = list.current;
+    const bar = scroller.current;
     const link = bar?.querySelector<HTMLElement>("[aria-current]");
     if (!bar || !link) return;
     const box = bar.getBoundingClientRect();
@@ -52,25 +53,55 @@ export function CategoryBar({ categories }: { categories: Category[] }) {
     bar.scrollBy({ left: place.left - box.left - (box.width - place.width) / 2 });
   }, [current]);
 
+  // The marked look is a second copy of the bar, clipped to the current category.
+  // Moving the clip slides the marker and recolours the words under it together.
+  useLayoutEffect(() => {
+    const place = () => {
+      const link = scroller.current?.querySelector<HTMLElement>("[aria-current]");
+      const copy = marked.current;
+      if (!link || !copy) return;
+      const left = link.offsetLeft;
+      const right = copy.offsetWidth - left - link.offsetWidth;
+      // The first placing is instant; only moves after that slide.
+      requestAnimationFrame(() => copy.setAttribute("data-placed", ""));
+      copy.style.clipPath = `inset(${link.offsetTop}px ${right}px ${link.offsetTop}px ${left}px)`;
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    if (marked.current) observer.observe(marked.current);
+    return () => observer.disconnect();
+  }, [current]);
+
   return (
     <nav className={styles.bar} aria-label="Menu categories">
-      <ul ref={list} className={styles.list}>
-        {categories.map((category) => (
-          <li key={category.id}>
-            <a
-              href={`#${category.id}`}
-              className={styles.link}
-              aria-current={current === category.id ? "true" : undefined}
-              onClick={() => {
-                target.current = category.id;
-                setCurrent(category.id);
-              }}
-            >
-              {category.name}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div ref={scroller} className={styles.scroller}>
+        <div className={styles.track}>
+          <ul className={styles.list}>
+            {categories.map((category) => (
+              <li key={category.id}>
+                <a
+                  href={`#${category.id}`}
+                  className={styles.link}
+                  aria-current={current === category.id ? "true" : undefined}
+                  onClick={() => {
+                    target.current = category.id;
+                    setCurrent(category.id);
+                  }}
+                >
+                  {category.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div ref={marked} className={`${styles.list} ${styles.marked}`} aria-hidden="true">
+            {categories.map((category) => (
+              <span key={category.id} className={styles.link}>
+                {category.name}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
     </nav>
   );
 }

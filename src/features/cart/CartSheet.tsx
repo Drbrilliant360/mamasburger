@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Notice";
 import { Sheet } from "@/components/ui/Sheet";
+import { useSlideOnChange } from "@/components/ui/useSlideOnChange";
 import { Stepper } from "@/components/ui/Stepper";
 import { business } from "@/data/business";
 import { useLiveMenu } from "@/features/menu/menuStore";
@@ -19,6 +20,8 @@ export function CartSheet(props: { open: boolean; onClose: () => void; onEdit: (
   const { rows, total, type, soldOutRows, droppedCount } = useCart();
   const menu = useLiveMenu();
   const [removed, setRemoved] = useState<(NonNullable<ReturnType<typeof cart.remove>> & { name: string }) | null>(null);
+
+  const list = useSlideOnChange<HTMLUListElement>(rows.map((row) => row.key));
 
   const remove = (row: CartRow) => {
     const undo = cart.remove(row.key);
@@ -57,7 +60,7 @@ export function CartSheet(props: { open: boolean; onClose: () => void; onEdit: (
     >
       <div role="status">
         {removed && (
-          <div className={styles.undo}>
+          <div className={`appear ${styles.undo}`}>
             <span>{removed.name} removed.</span>
             <Button
               variant="text"
@@ -75,14 +78,14 @@ export function CartSheet(props: { open: boolean; onClose: () => void; onEdit: (
       {droppedCount > 0 && <Notice tone="info">Something in your order is no longer on the menu, so we left it out.</Notice>}
 
       {rows.length === 0 ? (
-        <div className={styles.empty}>
+        <div className={`appear ${styles.empty}`}>
           <p>Your order is empty.</p>
           <Button variant="outline" onClick={close}>
             Back to the menu
           </Button>
         </div>
       ) : (
-        <ul className={styles.list}>
+        <ul ref={list} className={styles.list}>
           {rows.map((row) => {
             const item = menu.items.find((i) => i.id === row.input.itemId);
             return (

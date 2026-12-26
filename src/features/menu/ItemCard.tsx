@@ -1,6 +1,8 @@
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { FoodImage } from "@/components/ui/FoodImage";
+import { Icon } from "@/components/ui/Icon";
 import { formatTsh } from "@/lib/pricing";
 import type { MenuItem } from "@/lib/types";
 import styles from "./ItemCard.module.css";
@@ -36,6 +38,18 @@ export function ItemCard(props: {
   const { price, varies } = startingPrice(item);
   const hasOptions = item.groups.length > 0;
 
+  // Items without choices are added on the spot, so the button itself confirms it.
+  const [added, setAdded] = useState(0);
+  useEffect(() => {
+    if (added === 0) return;
+    const timer = setTimeout(() => setAdded(0), 1200);
+    return () => clearTimeout(timer);
+  }, [added]);
+  const addNow = () => {
+    props.onAdd();
+    setAdded((n) => n + 1);
+  };
+
   return (
     <li className={styles.card} data-sold-out={soldOut || undefined}>
       <div className={styles.photo}>
@@ -59,10 +73,17 @@ export function ItemCard(props: {
             <Button
               variant="primary"
               className={hasOptions ? styles.stretched : undefined}
-              onClick={hasOptions ? props.onChoose : props.onAdd}
+              onClick={hasOptions ? props.onChoose : addNow}
               aria-haspopup={hasOptions ? "dialog" : undefined}
             >
-              Add<span className="visually-hidden"> {item.name}</span>
+              <span className={styles.label} data-added={added > 0 || undefined}>
+                <span>
+                  Add<span className="visually-hidden"> {item.name}</span>
+                </span>
+                <span aria-hidden="true">
+                  <Icon name="check" size={22} />
+                </span>
+              </span>
             </Button>
           )}
         </div>

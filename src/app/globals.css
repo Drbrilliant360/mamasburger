@@ -211,3 +211,24 @@ fieldset {
     scroll-behavior: smooth;
   }
 }
+
+/* For content that swaps in: it fades and settles instead of popping. */
+.appear {
+  transition:
+    opacity 220ms var(--ease),
+    translate 220ms var(--ease);
+}
+
+@starting-style {
+  .appear {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .appear {
+      translate: 0 6px;
+    }
+  }
+}

@@ -21,7 +21,8 @@
   -webkit-user-select: none;
   transition:
     background-color 160ms ease,
-    color 160ms ease;
+    color 160ms ease,
+    scale 160ms var(--ease);
 }
 
 .button svg {
@@ -72,20 +73,27 @@
 }
 
 /*
- * Press feedback is colour, not scale. A transform here would capture a
- * stretched ::after that makes a whole card clickable, and lose the tap.
+ * A press shows at once, as colour and a slight push, then eases back on release.
+ * Set --press: none on a button whose ::after is stretched over a whole card:
+ * scaling it would capture the ::after and lose the tap.
  */
+@media (prefers-reduced-motion: no-preference) {
+  .button:active:not(:disabled, [aria-disabled="true"]) {
+    scale: var(--press, 0.97);
+  }
+}
+
 .primary:active:not(:disabled, [aria-disabled="true"]) {
   background: var(--forest);
   color: var(--lemon);
-  transition-duration: 0ms;
+  transition-duration: 0ms, 0ms, 100ms;
 }
 
 .outline:active:not(:disabled, [aria-disabled="true"]),
 .text:active:not(:disabled, [aria-disabled="true"]) {
   background: var(--lemon);
   color: var(--forest);
-  transition-duration: 0ms;
+  transition-duration: 0ms, 0ms, 100ms;
 }
 
 .button:disabled {

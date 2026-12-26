@@ -60,8 +60,10 @@
   text-decoration: none;
 }
 
-.contact a:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .contact a:hover {
+    text-decoration: underline;
+  }
 }
 
 .small {

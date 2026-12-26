@@ -179,7 +179,7 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
         </section>
 
         {type === "delivery" ? (
-          <section className={styles.group}>
+          <section key="deliver" className={`appear ${styles.group}`}>
             <h2>Where to deliver</h2>
             <Field label="Area" autoComplete="address-level2" enterKeyHint="next" maxLength={80} hint="For example Mikocheni" required {...field("area")} />
             <TextAreaField
@@ -193,7 +193,7 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
             />
           </section>
         ) : (
-          <section className={styles.group}>
+          <section key="collect" className={`appear ${styles.group}`}>
             <h2>Where to collect</h2>
             <p>
               {business.name}, {business.address}
