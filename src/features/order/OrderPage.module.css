@@ -44,7 +44,7 @@
 }
 
 .page .message {
-  font-size: 1.375rem;
+  font-size: var(--text-title);
   font-weight: 500;
   line-height: 1.3;
 }
@@ -181,7 +181,7 @@
 
 .side h2 {
   margin: 0;
-  font-size: 1.375rem;
+  font-size: var(--text-title);
   font-weight: 500;
 }
 

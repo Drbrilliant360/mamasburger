@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
+import { BackLink } from "@/components/ui/BackLink";
 import { Field, TextAreaField } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { OptionRow } from "@/components/ui/OptionRow";
@@ -18,8 +19,27 @@ import { orderTypes, totalLabel } from "@/features/shared/text";
 import { formatTsh } from "@/lib/pricing";
 import type { CreateOrderInput, CreateOrderResponse } from "@/lib/types";
 import { attemptKey, finishAttempt } from "./attempt";
-import { checkDetails, detailNames, forgetDetails, loadDetails, saveDetails, type DetailName, type Errors } from "./details";
+import {
+  checkDetails,
+  detailNames,
+  forgetDetails,
+  forgetDraft,
+  loadDetails,
+  loadDraft,
+  saveDetails,
+  saveDraft,
+  type DetailName,
+  type Errors,
+} from "./details";
 import styles from "./CheckoutPage.module.css";
+
+const labels: Record<DetailName, string> = {
+  name: "Name",
+  phone: "Phone number",
+  area: "Area",
+  addressDetails: "Address details",
+  note: "Note",
+};
 
 export function CheckoutPage() {
   const { ready, rows } = useCart();
@@ -28,6 +48,7 @@ export function CheckoutPage() {
 
   return (
     <div className={styles.page}>
+      {!placed && <BackLink href="/">Back to menu</BackLink>}
       <h1 className={styles.title}>Checkout</h1>
       {!ready ? (
         <Loading label="Loading your order">
@@ -58,39 +79,57 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
   const { type, rows, total, soldOutRows, droppedCount } = useCart();
   const { soldOut, status } = useLiveMenu();
   const [saved] = useState(loadDetails);
-  const [details, setDetails] = useState(saved.details);
+  const [details, setDetails] = useState(() => loadDraft() ?? saved.details);
   const [remember, setRemember] = useState(saved.remembered);
   const [errors, setErrors] = useState<Errors>({});
+  /** After the first try, empty fields are marked as well when you leave them. */
+  const [tried, setTried] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [slow, setSlow] = useState(false);
   useEffect(() => {
     if (!sending) return;
     const timer = setTimeout(() => setSlow(true), 4000);
+    // Leaving now would hide whether the order went through.
+    const stay = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", stay);
     return () => {
+      window.removeEventListener("beforeunload", stay);
       clearTimeout(timer);
       setSlow(false);
     };
   }, [sending]);
   const busy = useRef(false);
   const form = useRef<HTMLFormElement>(null);
+  const fields = useRef<HTMLDivElement>(null);
 
   const field = (name: DetailName) => ({
     name,
     value: details[name],
     error: errors[name],
     onChange: (event: { target: { value: string } }) => {
-      const { value } = event.target;
-      setDetails((d) => ({ ...d, [name]: value }));
+      const next = { ...details, [name]: event.target.value };
+      setDetails(next);
+      saveDraft(next);
       setErrors((e) => (e[name] ? { ...e, [name]: undefined } : e));
     },
+    onBlur: (event: FocusEvent) => {
+      // Not when moving to the summary: a new message would push its button away from the tap.
+      if (event.relatedTarget && !fields.current?.contains(event.relatedTarget)) return;
+      if (tried || details[name].trim()) setErrors((e) => ({ ...e, [name]: checkDetails(details, type)[name] }));
+    },
   });
+
+  const wrong = detailNames.filter((name) => errors[name] && (type === "delivery" || (name !== "area" && name !== "addressDetails")));
+  const goTo = (name: DetailName) => {
+    const input = form.current?.elements.namedItem(name);
+    if (input instanceof HTMLElement) input.focus();
+  };
 
   const showErrors = (found: Errors) => {
     setErrors(found);
     const first = detailNames.find((name) => found[name]);
-    const input = first && form.current?.elements.namedItem(first);
-    if (input instanceof HTMLElement) input.focus();
+    if (first) goTo(first);
   };
 
   const explain = async (failure: ApiFailure) => {
@@ -124,6 +163,7 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
     event.preventDefault();
     if (busy.current) return;
     setProblem(null);
+    setTried(true);
 
     const found = checkDetails(details, type);
     if (Object.keys(found).length > 0) {
@@ -161,6 +201,7 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
       }
       if (remember) saveDetails(details);
       else forgetDetails();
+      forgetDraft();
       finishAttempt();
       onPlaced();
       toast("Thank you! Your order is placed.");
@@ -174,7 +215,7 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
 
   return (
     <form ref={form} className={styles.layout} onSubmit={submit} noValidate>
-      <div className={styles.details}>
+      <div ref={fields} className={styles.details}>
         {status?.open === false && <Notice tone="info">{status.label}. You can place your order when we open.</Notice>}
 
         <Segmented label="Delivery or takeaway" value={type} options={orderTypes} onChange={cart.setType} />
@@ -273,6 +314,18 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
         </p>
 
         {problem && <Notice tone="error">{problem}</Notice>}
+        {tried && wrong.length > 0 && (
+          <Notice tone="error">
+            {wrong.length === 1 ? "One thing needs fixing:" : `${wrong.length} things need fixing:`}
+            <span className={styles.fixes}>
+              {wrong.map((name) => (
+                <Button key={name} variant="text" onClick={() => goTo(name)}>
+                  {labels[name]}
+                </Button>
+              ))}
+            </span>
+          </Notice>
+        )}
 
         <Button type="submit" variant="primary" size="lg" full loading={sending}>
           <span>

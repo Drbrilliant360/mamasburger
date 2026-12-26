@@ -6,7 +6,7 @@
 .bone {
   display: block;
   max-width: 100%;
-  background: rgb(16 59 21 / 0.13);
+  background: var(--forest-faint);
 }
 
 @media (prefers-reduced-motion: no-preference) {

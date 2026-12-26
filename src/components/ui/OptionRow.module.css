@@ -80,7 +80,7 @@
 }
 
 .row:has(:checked) {
-  background: rgb(247 234 72 / 0.32);
+  background: var(--lemon-soft);
 }
 
 .row:has(:checked) .label {
@@ -88,7 +88,7 @@
 }
 
 .row:active:not(.disabled) {
-  background: rgb(247 234 72 / 0.5);
+  background: var(--lemon-strong);
   transition-duration: 0ms;
 }
 
@@ -104,7 +104,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .row:hover:not(.disabled, :has(:checked)) {
-    background: rgb(247 234 72 / 0.14);
+    background: var(--lemon-faint);
   }
 }
 

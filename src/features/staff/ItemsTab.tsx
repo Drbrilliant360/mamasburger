@@ -54,7 +54,7 @@ export function ItemsTab({ onLoggedOut }: { onLoggedOut: () => void }) {
                       {item.name}
                       {out && <strong> Sold out</strong>}
                     </span>
-                    <Button variant="outline" onClick={() => toggle(item.id, item.name)} loading={busy === item.id}>
+                    <Button variant="outline" onClick={() => toggle(item.id, item.name)} loading={busy === item.id} disabled={busy !== null && busy !== item.id}>
                       {out ? "Back on sale" : "Mark sold out"}
                       <span className="visually-hidden">: {item.name}</span>
                     </Button>

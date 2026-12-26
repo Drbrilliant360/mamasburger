@@ -29,6 +29,7 @@ When someone leaves, or a staff phone is lost, make a new password. That signs e
 - Someone with very many internet addresses can keep staff from signing in. Staff who are already signed in keep working, so sign in before opening.
 - Customers on one mobile network can share an address. If real customers see "Too many tries", raise `placed` in `src/server/rate-limit.ts`.
 - All staff share one password, so there is no record of who changed an order.
+- The customer's own browser keeps a link to their current order for up to 12 hours, so "Track your order" works. It is removed when the order is finished. Details typed at checkout are kept only until the tab closes or the order is placed, unless they tick "Remember my details".
 - Anyone with an order link can see that order, and cancel it until the kitchen starts.
 - Orders are never deleted automatically. Decide how long to keep them.
 - The limits reset when the server restarts, and work for one running copy of the app only.

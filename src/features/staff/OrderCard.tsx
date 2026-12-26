@@ -43,9 +43,10 @@ function placedAt(iso: string): string {
 /** Without `setStatus` the card is read-only. */
 export function OrderCard({ order, setStatus }: { order: StaffOrder; setStatus?: ActiveOrders["setStatus"] }) {
   const [busy, setBusy] = useState<OrderStatus | null>(null);
-  const [asking, setAsking] = useState(false);
+  const [asking, setAsking] = useState<"cancel" | "finish" | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const next = nextStep(order);
+  const finishing = asking === "finish" && next?.status === "completed";
 
   const move = async (status: OrderStatus) => {
     if (!setStatus || busy) return;
@@ -53,7 +54,7 @@ export function OrderCard({ order, setStatus }: { order: StaffOrder; setStatus?:
     setProblem(null);
     setProblem(await setStatus(order.id, status));
     setBusy(null);
-    setAsking(false);
+    setAsking(null);
   };
 
   return (
@@ -113,10 +114,22 @@ export function OrderCard({ order, setStatus }: { order: StaffOrder; setStatus?:
 
       {setStatus && next && (
         <div className={styles.moves}>
-          {asking ? (
+          {finishing ? (
+            <>
+              <p>
+                Order {order.number}: food handed over and {order.type === "delivery" ? "cash" : formatTsh(order.total)} received? This can&apos;t be undone.
+              </p>
+              <Button variant="outline" onClick={() => setAsking(null)} disabled={busy !== null} autoFocus>
+                Not yet
+              </Button>
+              <Button variant="primary" onClick={() => move("completed")} loading={busy === "completed"}>
+                Yes, finished
+              </Button>
+            </>
+          ) : asking === "cancel" ? (
             <>
               <p>Cancel order {order.number}? This can&apos;t be undone.</p>
-              <Button variant="outline" onClick={() => setAsking(false)} disabled={busy !== null} autoFocus>
+              <Button variant="outline" onClick={() => setAsking(null)} disabled={busy !== null} autoFocus>
                 Keep order
               </Button>
               <Button variant="outline" onClick={() => move("cancelled")} loading={busy === "cancelled"}>
@@ -125,10 +138,10 @@ export function OrderCard({ order, setStatus }: { order: StaffOrder; setStatus?:
             </>
           ) : (
             <>
-              <Button variant="primary" onClick={() => move(next.status)} loading={busy === next.status}>
+              <Button variant="primary" onClick={() => (next.status === "completed" ? setAsking("finish") : move(next.status))} loading={busy === next.status}>
                 {next.label}
               </Button>
-              <Button variant="text" onClick={() => setAsking(true)} disabled={busy !== null}>
+              <Button variant="text" onClick={() => setAsking("cancel")} disabled={busy !== null}>
                 Cancel
               </Button>
             </>

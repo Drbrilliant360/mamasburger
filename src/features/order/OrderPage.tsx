@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { BackLink } from "@/components/ui/BackLink";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/ui/Notice";
@@ -13,6 +14,7 @@ import { totalLabel } from "@/features/shared/text";
 import { usePoll } from "@/features/shared/usePoll";
 import { formatTsh } from "@/lib/pricing";
 import type { PublicOrder } from "@/lib/types";
+import { forgetOrder, rememberOrder } from "./lastOrder";
 import { OrderSkeleton } from "./OrderSkeleton";
 import { StatusSteps, statusMessage } from "./StatusSteps";
 import styles from "./OrderPage.module.css";
@@ -43,6 +45,11 @@ export function OrderPage({ token }: { token: string }) {
   };
 
   usePoll(load, 10_000, { enabled: !missing && !(order && finished(order)) });
+
+  useEffect(() => {
+    if (missing || (order && finished(order))) forgetOrder(token);
+    else if (order) rememberOrder(token, order.number, order.createdAt);
+  }, [missing, order, token]);
 
   if (missing) {
     return (
@@ -90,7 +97,10 @@ export function OrderPage({ token }: { token: string }) {
 
   return (
     <div className={styles.page}>
-      <h1 className={styles.title}>Order {order.number}</h1>
+      <div>
+        <BackLink href="/">Back to menu</BackLink>
+        <h1 className={styles.title}>Order {order.number}</h1>
+      </div>
 
       {stale && <Notice tone="error">We can&apos;t check for updates right now. This may be out of date. We keep trying.</Notice>}
 

@@ -1,0 +1,14 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  min-height: 44px;
+  font-size: var(--text-ui);
+  font-weight: 500;
+}
+
+.back svg {
+  flex: none;
+  transform: scaleX(-1);
+}

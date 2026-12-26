@@ -33,7 +33,7 @@
 
 .value {
   min-width: 2.25rem;
-  font-size: 1.125rem;
+  font-size: var(--text-md);
   font-weight: 600;
   letter-spacing: 0;
   text-align: center;

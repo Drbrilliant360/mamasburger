@@ -69,10 +69,15 @@ export function Field({ label, error, hint, optional, className, id, ...rest }: 
 }
 
 export function TextAreaField({ label, error, hint, optional, className, id, ...rest }: FieldExtras & ComponentProps<"textarea">) {
+  // Typing stops at the limit, so say when it is near.
+  const left = rest.maxLength !== undefined && typeof rest.value === "string" ? rest.maxLength - rest.value.length : undefined;
   const field = useField(id, { error, hint, optional }, rest["aria-describedby"]);
   return (
     <Shell {...{ field, label, error, hint, optional, className }}>
       <textarea rows={3} {...rest} {...field.control} className={cx(styles.control, styles.area)} />
+      {left !== undefined && left <= 40 && (
+        <p className={styles.left}>{left === 0 ? "No more room. Shorten this to add more." : `${left} characters left`}</p>
+      )}
     </Shell>
   );
 }

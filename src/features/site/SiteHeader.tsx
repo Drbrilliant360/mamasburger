@@ -8,6 +8,7 @@ import { business } from "@/data/business";
 import { refreshMenu, useLiveMenu } from "@/features/menu/menuStore";
 import { hoursRows } from "@/features/shared/contact";
 import { OfflineNotice } from "./OfflineNotice";
+import { TrackOrder } from "./TrackOrder";
 import styles from "./SiteHeader.module.css";
 
 const usualHours = hoursRows().find((row) => row.time !== "Closed");
@@ -41,6 +42,7 @@ export function SiteHeader() {
         </a>
       </div>
       <OfflineNotice />
+      <TrackOrder />
     </header>
   );
 }

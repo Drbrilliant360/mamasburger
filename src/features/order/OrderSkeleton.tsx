@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/ui/BackLink";
 import { Bone, Loading } from "@/components/ui/Skeleton";
 import styles from "./OrderPage.module.css";
 
@@ -5,6 +6,7 @@ import styles from "./OrderPage.module.css";
 export function OrderSkeleton() {
   return (
     <div className={styles.page}>
+      <BackLink href="/">Back to menu</BackLink>
       <Loading label="Loading your order">
         <Bone width="14rem" height="2.25rem" />
         <div className={styles.status}>

@@ -23,8 +23,21 @@
 
 .header h1 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: var(--text-heading);
   font-weight: 500;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tools button,
+.items li button {
+  flex: none;
+  padding-inline: 14px;
+  white-space: nowrap;
 }
 
 .tools {
@@ -83,7 +96,7 @@
 
 .cardHead h2 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 
@@ -165,7 +178,7 @@
 
 .items h2 {
   margin: 0 0 4px;
-  font-size: 1.25rem;
+  font-size: var(--text-title);
   font-weight: 600;
 }
 

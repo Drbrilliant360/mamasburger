@@ -20,6 +20,13 @@
   /* Dividers. Not for control edges, which need full forest */
   --line: rgb(16 59 21 / 0.22);
 
+  /* Chosen, pressed and waiting states */
+  --lemon-faint: rgb(247 234 72 / 0.14);
+  --lemon-soft: rgb(247 234 72 / 0.32);
+  --lemon-strong: rgb(247 234 72 / 0.5);
+  --forest-faint: rgb(16 59 21 / 0.14);
+  --backdrop: rgb(16 59 21 / 0.6);
+
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -35,6 +42,9 @@
 
   --font: var(--font-outfit), "Outfit Variable", system-ui, sans-serif;
   --text-sm: 0.9375rem;
+  --text-ui: 1rem;
+  --text-md: 1.125rem;
+  --text-title: 1.375rem;
   --text-base: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
   --text-lg: clamp(1.375rem, 1.3rem + 0.4vw, 1.625rem);
   --text-heading: clamp(2rem, 1.5rem + 2vw, 2.875rem);

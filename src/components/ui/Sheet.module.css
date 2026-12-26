@@ -42,7 +42,7 @@
 .sheet::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgb(16 59 21 / 0.6);
+  background: var(--backdrop);
   opacity: 0;
   pointer-events: none;
   /* Literal values: older browsers do not pass variables to ::backdrop */

@@ -1,6 +1,9 @@
 import { z } from "zod";
 import type { CreateOrderInput } from "@/lib/types";
+import { normalisePhone } from "@/lib/phone";
 import { invalid } from "./http";
+
+export { normalisePhone };
 
 export const MAX_LINES = 30;
 export const textLimits = { name: 80, area: 100, addressDetails: 300, note: 500, lineNote: 200 } as const;
@@ -21,14 +24,6 @@ export function cleanText(value: string, multiline = false): string {
     ? text.replace(/[^\S\n]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n")
     : text.replace(/\s+/g, " ");
   return VISIBLE.test(tidy) ? tidy.trim() : "";
-}
-
-/** Tanzanian mobile numbers in any common form, as +255XXXXXXXXX. Null when it is not one. */
-export function normalisePhone(value: string): string | null {
-  // Numbers pasted from a contacts app often carry invisible formatting characters.
-  const compact = value.replace(/[\s\p{Cf}().\-\u2010-\u2015]/gu, "");
-  const match = /^(?:(?:\+|00)?2550?|0)?([67][0-9]{8})$/.exec(compact);
-  return match ? `+255${match[1]}` : null;
 }
 
 const required = (message: string, max: number, min = 1) =>

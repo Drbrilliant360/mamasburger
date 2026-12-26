@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { Logo } from "@/components/ui/Logo";
 import { Segmented } from "@/components/ui/Segmented";
 import { toast } from "@/components/ui/toast";
 import { api } from "@/features/shared/api";
@@ -14,6 +15,8 @@ import { useAlerts } from "./useAlerts";
 import styles from "./Staff.module.css";
 
 type Tab = "active" | "done" | "items";
+
+const titles: Record<Tab, string> = { active: "Orders", done: "Finished orders", items: "Items" };
 
 export function StaffPage() {
   /** null until the first answer shows whether this device is logged in. */
@@ -43,7 +46,10 @@ export function StaffPage() {
     <main id="main" className={styles.page}>
       <title>{waiting > 0 ? `(${waiting}) New orders` : "Staff orders"}</title>
       <header className={styles.header}>
-        <h1>Orders</h1>
+        <div className={styles.brand}>
+          <Logo size={52} />
+          <h1>{titles[tab]}</h1>
+        </div>
         <div className={styles.tools}>
           <Button variant="outline" onClick={alerts.toggle}>
             {alerts.on ? "Turn off sound" : "Turn on sound"}
