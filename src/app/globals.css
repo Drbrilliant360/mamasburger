@@ -1,0 +1,213 @@
+:root {
+  /* Brand */
+  --cream: #fcf9f0;
+  --forest: #103b15;
+  --lemon: #f7ea48;
+  --sage: #dbe2dc;
+  --olive: #1d0b0d;
+  --white: #ffffff;
+
+  /* Behind food only, never text or buttons */
+  --tile-sand: #dfceb2;
+  --tile-peach: #ddbda8;
+  --tile-lilac: #dfc6d9;
+  --tile-terracotta: #b56540;
+
+  /* Errors only. 6.9:1 on cream */
+  --error: #a8201a;
+  /* Secondary text. 5.8:1 on cream, 4.6:1 on sage */
+  --forest-soft: #4a6a4e;
+  /* Dividers. Not for control edges, which need full forest */
+  --line: rgb(16 59 21 / 0.22);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section: clamp(4rem, 9vw, 7.5rem);
+  --gutter: clamp(1rem, 4vw, 2.25rem);
+  --container: 1200px;
+
+  --font: var(--font-outfit), "Outfit Variable", system-ui, sans-serif;
+  --text-sm: 0.9375rem;
+  --text-base: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-lg: clamp(1.375rem, 1.3rem + 0.4vw, 1.625rem);
+  --text-heading: clamp(2rem, 1.5rem + 2vw, 2.875rem);
+  --text-hero: clamp(2.5rem, 1.9rem + 4.1vw, 4.6875rem);
+  --track-ui: 0.05em;
+  --track-display: 0.06em;
+
+  /* Use as: outline: var(--focus) */
+  --focus: 2px solid var(--forest);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur: 200ms;
+
+  --tilt-up: -7deg;
+  --tilt-down: 7deg;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  background: var(--cream);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  background: var(--cream);
+  color: var(--forest);
+  font-family: var(--font);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--track-display);
+  line-height: 1.1;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-size: var(--text-heading);
+}
+
+h3 {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+h4 {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+p,
+li,
+dd {
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+ul[class],
+ol[class] {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+button,
+a,
+label,
+summary {
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--lemon);
+  color: var(--forest);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: var(--forest);
+  color: var(--lemon);
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: var(--track-ui);
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

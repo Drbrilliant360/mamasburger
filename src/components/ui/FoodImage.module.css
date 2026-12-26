@@ -1,0 +1,52 @@
+.tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  /* Keeps the blend inside the tile */
+  isolation: isolate;
+}
+
+.sand {
+  background: var(--tile-sand);
+}
+
+.peach {
+  background: var(--tile-peach);
+}
+
+.lilac {
+  background: var(--tile-lilac);
+}
+
+.terracotta {
+  background: var(--tile-terracotta);
+}
+
+.tile img {
+  object-fit: cover;
+}
+
+.onWhite img {
+  mix-blend-mode: multiply;
+}
+
+/* Full terracotta turns blended food orange, so those photos get a paler clay. */
+.onWhite.terracotta {
+  background: #e6b799;
+}
+
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 34%;
+  margin: auto;
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.terracotta .drawing {
+  stroke: var(--cream);
+}

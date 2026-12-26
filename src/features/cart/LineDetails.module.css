@@ -1,0 +1,30 @@
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.what {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.name,
+.detail,
+.price {
+  margin: 0;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.detail {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.price {
+  white-space: nowrap;
+}

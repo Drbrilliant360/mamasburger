@@ -1,0 +1,54 @@
+.stepper {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  border: 1px solid var(--forest);
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: background-color 160ms ease;
+}
+
+.stepper button svg {
+  transition: transform 160ms var(--ease);
+}
+
+.stepper button[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.stepper button[aria-disabled="true"] svg {
+  opacity: 0.35;
+}
+
+.value {
+  min-width: 2.25rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.stepper button:active:not([aria-disabled="true"]) {
+  background: var(--lemon);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stepper button:hover:not([aria-disabled="true"]) {
+    background: var(--lemon);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stepper button:active:not([aria-disabled="true"]) svg {
+    transform: scale(0.8);
+  }
+}

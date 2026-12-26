@@ -1,0 +1,118 @@
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 14px;
+}
+
+.card + .card {
+  border-top: 1px solid var(--sage);
+}
+
+.photo {
+  align-self: start;
+}
+
+.card[data-sold-out] .photo {
+  opacity: 0.5;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+
+.description,
+.price,
+.badge {
+  margin: 0;
+}
+
+.description {
+  margin-top: 4px;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.badge {
+  margin-top: 6px;
+}
+
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.from {
+  font-weight: 400;
+}
+
+.inCart {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+/* Tapping anywhere on a card with choices opens them. */
+.stretched::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 359px) {
+  .card {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (min-width: 640px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .card + .card {
+    border: 0;
+  }
+
+  .name {
+    font-size: 1.375rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+}

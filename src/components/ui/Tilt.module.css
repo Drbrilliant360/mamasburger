@@ -1,0 +1,32 @@
+.tilt {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  /* Room for the raised and lowered corners */
+  margin-block: 0.45em;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+}
+
+.up {
+  rotate: var(--tilt-up);
+}
+
+.down {
+  rotate: var(--tilt-down);
+}
+
+/* Swings into place once. The words are visible the whole time. */
+@media (prefers-reduced-motion: no-preference) {
+  .tilt {
+    transition: rotate 500ms var(--ease);
+  }
+
+  @starting-style {
+    .tilt {
+      rotate: 0deg;
+    }
+  }
+}

@@ -1,0 +1,139 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625em;
+  max-width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 1.75rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--forest);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: var(--track-ui);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 160ms var(--ease),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.button svg {
+  flex: none;
+  transition: transform var(--dur) var(--ease);
+}
+
+.lg {
+  min-height: 3.5rem;
+  padding-inline: 2.25rem;
+  font-size: 1.0625rem;
+}
+
+.full {
+  width: 100%;
+}
+
+.primary {
+  background: var(--lemon);
+}
+
+.outline {
+  border: 2px solid var(--forest);
+}
+
+.text {
+  min-width: 2.75rem;
+  padding-inline: 0.25rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--forest);
+    color: var(--lemon);
+  }
+
+  .outline:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--forest);
+    color: var(--cream);
+  }
+
+  .text:hover:not(:disabled, [aria-disabled="true"]) {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+/* Muted but still readable: 4.6:1 */
+.primary:disabled {
+  background: var(--sage);
+  color: var(--forest-soft);
+}
+
+.outline:disabled,
+.text:disabled {
+  border-color: var(--forest-soft);
+  color: var(--forest-soft);
+}
+
+.text:disabled {
+  text-decoration: none;
+}
+
+/* The label stays readable and nothing changes size: a bar runs along the bottom edge. */
+.loading {
+  position: relative;
+  overflow: hidden;
+  cursor: progress;
+}
+
+.loading::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  height: 4px;
+  background: currentColor;
+  content: "";
+  animation: run 1s linear infinite;
+}
+
+@keyframes run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:active:not(:disabled, [aria-disabled="true"]) {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading::after {
+    width: 100%;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+}
