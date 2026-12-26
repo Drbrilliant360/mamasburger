@@ -72,7 +72,11 @@ export const menuItems: MenuItem[] = [
   burger("smash", "smash-cheese", "Beef Cheese Smash", [11000, 14000, 17000]),
   burger("smash", "smash-caramelized", "Beef Caramelized Smash", [12000, 15000, 18000]),
   burger("smash", "smash-mushroom", "Beef Mushroom Smash", [14000, 17000, 20000]),
-  burger("smash", "smash-lamb", "Lamb Smash", [12000, 15000, 18000]),
+  {
+    ...burger("smash", "smash-lamb", "Lamb Smash", [12000, 15000, 18000]),
+    // The photo is a stand-in. Once smash-lamb.webp is our own photo, drop the last sentence.
+    description: "Lamb patty, lettuce, tomato, onion, sauce. Photo shows a similar burger.",
+  },
 
   burger("burgers", "burger-classic", "Beef Classic Burger", [12000, 16000]),
   burger("burgers", "burger-cheese", "Beef Cheese Burger", [14000, 18000]),

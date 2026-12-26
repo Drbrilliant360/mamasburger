@@ -3,7 +3,6 @@ import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { business } from "@/data/business";
 import { hoursRows, restaurantWhatsapp } from "@/features/shared/contact";
-import { ContactButtons } from "./ContactButtons";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
@@ -49,7 +48,6 @@ export function SiteFooter() {
         </div>
       </div>
       <p className={styles.small}>Photos are for illustration. Your order follows the menu description.</p>
-      <ContactButtons />
     </footer>
   );
 }

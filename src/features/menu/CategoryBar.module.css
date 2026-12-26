@@ -2,11 +2,14 @@
   position: sticky;
   z-index: 5;
   top: 0;
+  display: flex;
   border-bottom: 1px solid var(--forest);
   background: var(--cream);
 }
 
 .scroller {
+  flex: 1;
+  min-width: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
