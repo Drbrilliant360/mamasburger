@@ -1,9 +1,8 @@
 .bar {
   position: fixed;
   z-index: 10;
-  inset: auto 0 0;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--forest);
+  inset: auto max(24px, calc((100vw - var(--container)) / 2 + 24px)) 24px auto;
+  outline: 2px solid var(--forest);
   background: var(--cream);
   opacity: 0;
   visibility: hidden;
@@ -59,39 +58,21 @@
 }
 
 .content strong {
-  margin-left: auto;
+  margin-left: 16px;
   font-weight: 600;
   text-transform: none;
 }
 
-/* Room so the bar never covers the end of the page. */
-:global(body):has(.bar[data-shown]) {
-  --bar-room: 84px;
-}
-
-@media (max-width: 359px) {
-  .bar button {
-    padding-inline: 12px;
-  }
-
-  .content svg {
+/* Phones have the bottom bar instead. */
+@media (max-width: 767.98px) {
+  .bar {
     display: none;
   }
 }
 
+/* Room so the button never covers the end of the page. */
 @media (min-width: 768px) {
-  :global(body):has(.bar[data-shown]) {
+  :global(html):has(.bar[data-shown]) {
     --bar-room: 60px;
-  }
-
-  .bar {
-    inset: auto max(24px, calc((100vw - var(--container)) / 2 + 24px)) 24px auto;
-    padding: 0;
-    border: 0;
-    outline: 2px solid var(--forest);
-  }
-
-  .content strong {
-    margin-left: 16px;
   }
 }

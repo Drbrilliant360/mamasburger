@@ -101,6 +101,11 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
       setSlow(false);
     };
   }, [sending]);
+  // The button stays in view on phones, so bring the reason it did not work into view too.
+  const problemBox = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (problem) problemBox.current?.scrollIntoView({ block: "center" });
+  }, [problem]);
   const busy = useRef(false);
   const form = useRef<HTMLFormElement>(null);
   const fields = useRef<HTMLDivElement>(null);
@@ -315,7 +320,11 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
           {type === "delivery" ? `Pay the rider with cash. ${business.deliveryFeeText}` : "Pay with cash when you collect your order."}
         </p>
 
-        {problem && <Notice tone="error">{problem}</Notice>}
+        {problem && (
+          <div ref={problemBox}>
+            <Notice tone="error">{problem}</Notice>
+          </div>
+        )}
         {tried && wrong.length > 0 && (
           <Notice tone="error">
             {wrong.length === 1 ? "One thing needs fixing:" : `${wrong.length} things need fixing:`}
@@ -329,17 +338,22 @@ function CheckoutForm({ onPlaced }: { onPlaced: () => void }) {
           </Notice>
         )}
 
-        <Button type="submit" variant="primary" size="lg" full loading={sending}>
-          <span>
-            Place order · <span className={styles.price}>{formatTsh(total)}</span>
-          </span>
-        </Button>
-        <p className={styles.sending} role="status">
-          {sending &&
-            (slow
-              ? "Still sending. Your internet may be slow. Please keep this page open."
-              : "Sending your order to the kitchen…")}
-        </p>
+        <div className={styles.submit}>
+          <p className={styles.short}>
+            {type === "delivery" ? "Cash to the rider. Delivery fee is extra." : "Pay with cash when you collect."}
+          </p>
+          <Button type="submit" variant="primary" size="lg" full loading={sending}>
+            <span>
+              Place order · <span className={styles.price}>{formatTsh(total)}</span>
+            </span>
+          </Button>
+          <p className={styles.sending} role="status">
+            {sending &&
+              (slow
+                ? "Still sending. Your internet may be slow. Please keep this page open."
+                : "Sending your order to the kitchen…")}
+          </p>
+        </div>
       </section>
     </form>
   );

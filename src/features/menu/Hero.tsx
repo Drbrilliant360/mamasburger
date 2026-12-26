@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Tilt } from "@/components/ui/Tilt";
-import { categories } from "@/data/menu";
 import styles from "./Hero.module.css";
 
 /** Dark in both light and dark mode, so the burger glows. */
@@ -19,7 +18,7 @@ export function Hero() {
           </h1>
           <p className={styles.line}>Burgers, wings and shakes</p>
           <div className={styles.action}>
-            <ButtonLink href={`#${categories[0]!.id}`} variant="primary" size="lg">
+            <ButtonLink href="#menu" variant="primary" size="lg">
               Order now <Icon name="arrow" />
             </ButtonLink>
           </div>

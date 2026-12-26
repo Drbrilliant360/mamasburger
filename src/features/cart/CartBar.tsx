@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/Icon";
 import { formatTsh } from "@/lib/pricing";
 import styles from "./CartBar.module.css";
 
-/** Full-width bar on phones, a button in the corner on wider screens. Slides in with the first item. */
+/** A button in the corner on wider screens; phones have the bottom bar. Slides in with the first item. */
 export function CartBar({ count, total, onOpen }: { count: number; total: number; onOpen: () => void }) {
   // Keeps the last numbers while it slides away, so it never shows an empty order.
   const [shown, setShown] = useState({ count, total });

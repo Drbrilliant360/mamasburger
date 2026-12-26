@@ -55,6 +55,13 @@
   display: none;
 }
 
+/* Phones: "Call" is in the bottom bar, so the opening hours get the room. */
+@media (max-width: 639.98px) {
+  :global(body):has(nav[aria-label="Quick links"]) .phone {
+    display: none;
+  }
+}
+
 @media (min-width: 640px) {
   .inner {
     padding-inline: 24px;

@@ -84,9 +84,17 @@ export function CategoryBar({ categories }: { categories: Category[] }) {
                   href={`#${category.id}`}
                   className={styles.link}
                   aria-current={current === category.id ? "true" : undefined}
-                  onClick={() => {
+                  onClick={(event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                    const section = document.getElementById(category.id);
+                    if (!section) return;
+                    // Same place in the history, so Back never walks through every category tapped.
+                    event.preventDefault();
+                    window.history.replaceState(window.history.state, "", `#${category.id}`);
                     target.current = category.id;
                     setCurrent(category.id);
+                    section.focus({ preventScroll: true });
+                    section.scrollIntoView();
                   }}
                 >
                   {category.name}

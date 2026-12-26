@@ -6,6 +6,7 @@ import { Segmented } from "@/components/ui/Segmented";
 import { toast } from "@/components/ui/toast";
 import { cart, useCart } from "@/features/cart/cartStore";
 import { CartBar } from "@/features/cart/CartBar";
+import { OPEN_ORDER } from "@/features/cart/openOrder";
 import { CartSheet } from "@/features/cart/CartSheet";
 import type { CartRow } from "@/features/cart/cartLogic";
 import { orderTypes } from "@/features/shared/text";
@@ -15,6 +16,7 @@ import { ItemCard, type Tile } from "./ItemCard";
 import { MenuProblem } from "./MenuProblem";
 import { ItemSheet } from "./ItemSheet";
 import { useLiveMenu } from "./menuStore";
+import { useBackCloses } from "./useBackCloses";
 import styles from "./MenuPage.module.css";
 
 const tiles: Tile[] = ["sand", "peach", "lilac"];
@@ -53,6 +55,17 @@ export function MenuPage({ categories, items, images }: { categories: Category[]
     setCartOpen(true);
   }, []);
 
+  useEffect(() => {
+    const open = () => setCartOpen(true);
+    window.addEventListener(OPEN_ORDER, open);
+    return () => window.removeEventListener(OPEN_ORDER, open);
+  }, []);
+
+  useBackCloses(cartOpen || itemOpen, () => {
+    setCartOpen(false);
+    setItemOpen(false);
+  });
+
   const openItem = (item: MenuItem, row?: CartRow) => {
     setEditing((previous) => ({ item, row, opening: (previous?.opening ?? 0) + 1 }));
     setCartOpen(false);
@@ -73,7 +86,7 @@ export function MenuPage({ categories, items, images }: { categories: Category[]
 
   return (
     <div className={styles.page}>
-      <div className={styles.type}>
+      <div id="menu" className={styles.type}>
         <Segmented label="How would you like your order?" value={type} options={orderTypes} onChange={cart.setType} />
       </div>
 

@@ -50,7 +50,8 @@ export function CartSheet(props: { open: boolean; onClose: () => void; onEdit: (
             {soldOutRows.length > 0 ? (
               <Notice tone="error">Remove the sold out {soldOutRows.length === 1 ? "item" : "items"} to continue.</Notice>
             ) : (
-              <ButtonLink href="/checkout" variant="primary" size="lg" full>
+              // Takes the place of the panel's own Back step, so Back from checkout is the menu.
+              <ButtonLink href="/checkout" replace variant="primary" size="lg" full>
                 Checkout
               </ButtonLink>
             )}
