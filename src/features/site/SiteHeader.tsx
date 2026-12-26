@@ -9,6 +9,7 @@ import { refreshMenu, useLiveMenu } from "@/features/menu/menuStore";
 import { hoursRows } from "@/features/shared/contact";
 import { OfflineNotice } from "./OfflineNotice";
 import { TrackOrder } from "./TrackOrder";
+import { ThemeToggle } from "./ThemeToggle";
 import styles from "./SiteHeader.module.css";
 
 const usualHours = hoursRows().find((row) => row.time !== "Closed");
@@ -35,6 +36,7 @@ export function SiteHeader() {
           <Icon name="clock" size={18} />
           <span>{status?.label ?? usualHours?.time}</span>
         </p>
+        <ThemeToggle />
         <a className={styles.phone} href={`tel:${business.phone}`}>
           <Icon name="phone" size={18} />
           <span className={styles.number}>{business.phoneDisplay}</span>

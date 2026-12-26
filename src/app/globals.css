@@ -1,5 +1,12 @@
 :root {
-  /* Brand */
+  color-scheme: light;
+
+  /* These never change: text on lemon, dark panels and the words on them */
+  --ink: #103b15;
+  --solid: #103b15;
+  --on-solid: #fcf9f0;
+
+  /* Brand. In dark mode --cream is the dark page and --forest the light text. */
   --cream: #fcf9f0;
   --forest: #103b15;
   --lemon: #f7ea48;
@@ -61,6 +68,26 @@
   --tilt-down: 7deg;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --solid: #1f5229;
+  --cream: #121512;
+  --forest: #f1efe4;
+  --sage: #212a22;
+  --white: #1b201b;
+  /* 7:1 or more on the page, on --sage and on --white */
+  --error: #ffa69c;
+  --forest-soft: #b1beb0;
+  --line: rgb(241 239 228 / 0.24);
+
+  --lemon-faint: rgb(247 234 72 / 0.1);
+  --lemon-soft: rgb(247 234 72 / 0.18);
+  --lemon-strong: rgb(247 234 72 / 0.3);
+  --forest-faint: rgb(241 239 228 / 0.14);
+  --backdrop: rgb(0 0 0 / 0.7);
+}
+
 *,
 *::before,
 *::after {
@@ -80,6 +107,8 @@ html {
 
 body {
   min-height: 100dvh;
+  /* Space for whatever floats at the bottom */
+  padding-bottom: calc(var(--bar-room, 0px) + var(--contact-room, 0px));
   padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
   background: var(--cream);
   color: var(--forest);
@@ -178,7 +207,7 @@ fieldset {
 
 ::selection {
   background: var(--lemon);
-  color: var(--forest);
+  color: var(--ink);
 }
 
 .container {
@@ -204,7 +233,7 @@ fieldset {
   top: var(--space-2);
   left: var(--space-2);
   padding: var(--space-3) var(--space-5);
-  background: var(--forest);
+  background: var(--solid);
   color: var(--lemon);
   font-weight: 600;
   text-decoration: none;

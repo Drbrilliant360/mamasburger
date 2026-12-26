@@ -42,6 +42,7 @@
 
 .primary {
   background: var(--lemon);
+  color: var(--ink);
 }
 
 .outline {
@@ -58,13 +59,13 @@
 
 @media (hover: hover) and (pointer: fine) {
   .primary:hover:not(:disabled, [aria-disabled="true"]) {
-    background: var(--forest);
+    background: var(--solid);
     color: var(--lemon);
   }
 
   .outline:hover:not(:disabled, [aria-disabled="true"]) {
-    background: var(--forest);
-    color: var(--cream);
+    background: var(--solid);
+    color: var(--on-solid);
   }
 
   .text:hover:not(:disabled, [aria-disabled="true"]) {
@@ -84,7 +85,7 @@
 }
 
 .primary:active:not(:disabled, [aria-disabled="true"]) {
-  background: var(--forest);
+  background: var(--solid);
   color: var(--lemon);
   transition-duration: 0ms, 0ms, 100ms;
 }
@@ -92,7 +93,7 @@
 .outline:active:not(:disabled, [aria-disabled="true"]),
 .text:active:not(:disabled, [aria-disabled="true"]) {
   background: var(--lemon);
-  color: var(--forest);
+  color: var(--ink);
   transition-duration: 0ms, 0ms, 100ms;
 }
 
@@ -164,4 +165,10 @@
   .button:has([data-pending])::after {
     animation: pulse 1.6s ease-in-out infinite;
   }
+}
+
+.primary.loading::after,
+.primary:has([data-pending])::after {
+  border-color: rgb(16 59 21 / 0.25);
+  border-top-color: var(--ink);
 }

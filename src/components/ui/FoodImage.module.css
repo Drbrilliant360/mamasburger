@@ -42,11 +42,11 @@
   width: 34%;
   margin: auto;
   fill: none;
-  stroke: var(--forest);
+  stroke: var(--ink);
   stroke-width: 2;
   stroke-linecap: round;
 }
 
 .terracotta .drawing {
-  stroke: var(--cream);
+  stroke: var(--on-solid);
 }

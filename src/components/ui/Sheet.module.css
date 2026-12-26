@@ -95,11 +95,13 @@
 
 .close:active {
   background: var(--lemon);
+  color: var(--ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .close:hover {
     background: var(--lemon);
+    color: var(--ink);
   }
 }
 

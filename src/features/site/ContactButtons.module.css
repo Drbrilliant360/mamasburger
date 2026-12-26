@@ -1,0 +1,69 @@
+.contact {
+  position: fixed;
+  z-index: 9;
+  bottom: calc(16px + var(--bar-room, 0px) + env(safe-area-inset-bottom, 0px));
+  left: calc(16px + env(safe-area-inset-left, 0px));
+  display: flex;
+  gap: 10px;
+  transition: bottom 200ms var(--ease);
+}
+
+.contact a {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  /* Stands out over photos in both light and dark */
+  border: 2px solid var(--on-solid);
+  transition: scale 160ms var(--ease);
+}
+
+.contact a:active {
+  opacity: 1;
+}
+
+.call {
+  background: var(--ink);
+  color: var(--lemon);
+}
+
+/* WhatsApp's own green, so it is known at a glance */
+.whatsapp {
+  background: #25d366;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact a:active {
+    scale: 0.94;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact {
+    transition: none;
+  }
+}
+
+/* Room so the buttons never cover the last line of the page. */
+:global(body):has(.contact) {
+  --contact-room: 68px;
+}
+
+@media (max-width: 767.98px) {
+  /* They would sit on top of the form. "Call" stays in the header. */
+  .contact[data-checkout] {
+    display: none;
+  }
+
+  :global(body):has(.contact[data-checkout]) {
+    --contact-room: 0px;
+  }
+}
+
+@media (min-width: 768px) {
+  .contact {
+    bottom: 24px;
+    left: 24px;
+  }
+}

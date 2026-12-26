@@ -1,7 +1,7 @@
 .toaster {
   position: fixed;
-  /* Above the order bar on phones */
-  inset: auto 0 calc(96px + env(safe-area-inset-bottom, 0px));
+  /* Above the order bar and the contact buttons */
+  inset: auto 0 calc(16px + var(--bar-room, 0px) + var(--contact-room, 0px) + env(safe-area-inset-bottom, 0px));
   width: 100%;
   max-width: none;
   height: auto;
@@ -24,9 +24,9 @@
   align-items: center;
   max-width: 28rem;
   padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--forest);
-  background: var(--forest);
-  color: var(--cream);
+  border: 2px solid var(--solid);
+  background: var(--solid);
+  color: var(--on-solid);
   font-size: var(--text-ui);
   font-weight: 500;
   line-height: 1.35;
@@ -67,7 +67,8 @@
   }
 }
 
-@media (min-width: 768px) {
+/* Wide enough to sit between them */
+@media (min-width: 1200px) {
   .toaster {
     bottom: 32px;
   }

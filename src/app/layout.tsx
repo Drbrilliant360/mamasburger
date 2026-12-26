@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Toaster } from "@/components/ui/Toaster";
 import { business } from "@/data/business";
+import { pageColor, themeScript } from "@/features/site/themeScript";
 import "./globals.css";
 
 // Loaded through next/font so the one Latin file is preloaded and the fallback
@@ -30,13 +31,14 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   // The page shrinks with the keyboard, so sheet footers stay above it.
   interactiveWidget: "resizes-content",
-  themeColor: "#fcf9f0",
+  themeColor: pageColor.light,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={outfit.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={outfit.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

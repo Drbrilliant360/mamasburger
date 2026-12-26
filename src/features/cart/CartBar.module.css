@@ -66,7 +66,7 @@
 
 /* Room so the bar never covers the end of the page. */
 :global(body):has(.bar[data-shown]) {
-  padding-bottom: 84px;
+  --bar-room: 84px;
 }
 
 @media (max-width: 359px) {
@@ -80,6 +80,10 @@
 }
 
 @media (min-width: 768px) {
+  :global(body):has(.bar[data-shown]) {
+    --bar-room: 60px;
+  }
+
   .bar {
     inset: auto max(24px, calc((100vw - var(--container)) / 2 + 24px)) 24px auto;
     padding: 0;

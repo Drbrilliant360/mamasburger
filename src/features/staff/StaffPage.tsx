@@ -6,6 +6,7 @@ import { Logo } from "@/components/ui/Logo";
 import { Segmented } from "@/components/ui/Segmented";
 import { toast } from "@/components/ui/toast";
 import { api } from "@/features/shared/api";
+import { ThemeToggle } from "@/features/site/ThemeToggle";
 import { DoneOrders } from "./DoneOrders";
 import { ItemsTab } from "./ItemsTab";
 import { LoginForm } from "./LoginForm";
@@ -51,6 +52,7 @@ export function StaffPage() {
           <h1>{titles[tab]}</h1>
         </div>
         <div className={styles.tools}>
+          <ThemeToggle />
           <Button variant="outline" onClick={alerts.toggle}>
             {alerts.on ? "Turn off sound" : "Turn on sound"}
           </Button>

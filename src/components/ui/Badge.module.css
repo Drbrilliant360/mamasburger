@@ -13,6 +13,7 @@
 
 .lemon {
   background: var(--lemon);
+  color: var(--ink);
 }
 
 .sage {

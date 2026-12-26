@@ -41,11 +41,13 @@
 
 .stepper button:active:not([aria-disabled="true"]) {
   background: var(--lemon);
+  color: var(--ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .stepper button:hover:not([aria-disabled="true"]) {
     background: var(--lemon);
+    color: var(--ink);
   }
 }
 
