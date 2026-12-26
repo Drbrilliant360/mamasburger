@@ -4,7 +4,7 @@ How to apply the **Limón** style to the Mama's Burger site: what the style is, 
 
 - **Style reference:** [Limón on Refero Styles](https://styles.refero.design/style/f1b6a7d6-1ecb-4f1c-95b0-e03323363999) (original site: limonoslo.no)
 - **What this is based on:** the desktop screenshot and scroll video of the home page, plus Refero's measured type sizes. We have not seen the mobile layout or the inner pages.
-- **Status:** draft, before the site brief. Pages and flow (sections 4–6) are a proposal for a burger restaurant.
+- **Status:** draft, before the site brief. Pages and flow come from [ORDERING-FLOW.md](ORDERING-FLOW.md).
 - **[ours]** marks a decision of ours that is not in the reference.
 - `[brackets]` mark content we still need. Do not invent it.
 
@@ -147,85 +147,40 @@ body    { background: var(--cream); color: var(--forest); font-family: var(--fon
 
 ---
 
-## 4. Site map (proposed)
+## 4. Site map and visitor flow
 
-```mermaid
-flowchart TD
-  H[Home] --> M[Menu]
-  H --> A[Our story]
-  H --> V[Visit and contact]
-  M --> I[Item detail]
-  M --> O[Order]
-  I --> O
-  V --> O
-  O --> C[Confirmation]
-```
-
-**Header:** Home, Menu, Our story, Visit on the left. Wordmark centred. Lemon Order button on the right. Instagram moves to the social section and footer, which keeps the nav on one line **[ours]**.
-
-**Order** can be a built-in cart, a delivery-app link, WhatsApp or a phone call. This is the biggest open decision; see section 9.
+The structure now follows chickzing.com and is defined in **[ORDERING-FLOW.md](ORDERING-FLOW.md)**. That file decides which screens exist and what each contains. This file decides how they look.
 
 ---
 
-## 5. Visitor flows
+## 5. Style rules across the flow
 
-| Visitor | Path | Goal |
-|---|---|---|
-| Hungry now | Home hero → Order → Confirmation | Order in the fewest steps |
-| Browsing | Home → Three burgers → Menu → Item → Order | Let the photos sell |
-| Coming in person | Home → Opening hours → Directions or call | Hours, address and phone together |
-| First-timer | Home → Our story → Menu | Build trust, then return to food |
+**[ours]**
 
-Rules for every flow **[ours]**:
-
-- **Order is always one tap away:** in a sticky header on desktop, in a fixed lemon bar at the bottom on mobile.
-- **Lemon buttons always mean "order".** Other actions are green text links with an arrow.
-- **No dead ends.** Every page closes with an order or visit prompt.
+- **Lemon buttons move the order forward:** choose, add, confirm, checkout, place order. Everything else is a green text link or outline.
+- **The cart button is lemon** and always visible once it has an item.
+- **Tilted text appears while browsing, never while paying.** Address, cart and checkout stay straight and quiet.
 
 ---
 
-## 6. Page flow
+## 6. How each screen looks
 
-### Home
-
-Follows the reference order, adapted for burgers.
-
-| # | Section | Background | Content | Action |
-|---|---|---|---|---|
-| 1 | Header | Cream | Nav, wordmark | **Order** (lemon) |
-| 2 | Hero | Food photo on one solid colour | Lemon name, white sub-line, tilted `[slogan]` | **Order here →** (lemon) |
-| 3 | Intro | Cream | Heading, `[short paragraph]`, terracotta photo right | Our story → |
-| 4 | Three burgers | Cream | Sand, peach and lilac tiles, "Popular" badge on one, tilted names, prices | Order now → |
-| 5 | Opening hours | Sage | `[Locations and hours]`, tilted `[burger bag or box]` overlapping the edge | Get directions → |
-| 6 | Social | Cream | Heading, one line, lemon icon tiles | |
-| 7 | Footer | Cream, green line above | Wordmark, icons, contact details per location | |
-
-### Menu
-
-1. Cream title: `MENU`, large. No tall hero, because people came to read.
-2. Category links that stick under the header: `[Burgers, Sides, Drinks…]`. The active one gets the green outline.
-3. Three-column tile grid per category. Rotate sand, peach and lilac so neighbours differ.
-4. Items without a photo use a plain list: name, description, price, thin green line. Never a placeholder image.
-5. Sage closing band with the order prompt.
-
-### Item detail
-
-1. Large photo on its tile colour left; name, price, description, `[ingredients and allergens]` right.
-2. `[Options and extras]` as square controls.
-3. Lemon Order button.
-4. "Goes well with": 3 tiles.
-
-### Our story
-
-Heading and text left, photo right → full-width food photo with a tilted slogan → text → sage band with an order prompt.
-
-### Visit and contact
-
-Sage hours block first, one column per location. Then address, phone, map, and an FAQ accordion.
-
-### Order and confirmation
-
-Cream, one column, small header, no tilted text. The confirmation shows order number, pickup or delivery time, and phone number.
+| Screen | Limón treatment |
+|---|---|
+| Choose branch, order type | Food photo on one solid colour, square cream card in the centre, green text, open status as text plus icon |
+| Menu intro | Cream. Large green heading, tilted `[slogan]`, food photo on terracotta |
+| Popular | Sand, peach and lilac tiles, lemon badge |
+| Category bar | Cream, green uppercase labels, green outline on the current one |
+| Category heading | Tilted green name on cream instead of an image banner |
+| Item cards | Photo on solid colour, tilted name, card text, price, lemon Add button |
+| Item drawer | Cream, photo on its tile colour at the top, square option rows, fixed lemon button |
+| Address, cart, guest notice | Cream, green lines between rows, lemon main button |
+| Checkout | Cream, green step bar, summary on a sage panel |
+| Order status | Sage panel, current step in green |
+| Opening hours, areas | Sage band with plain rows |
+| About | Text beside photo, one tilted slogan |
+| Reviews, help, policies | Cream, one column, no tilted text |
+| Footer | Cream, thin green line above |
 
 ---
 
@@ -233,7 +188,7 @@ Cream, one column, small header, no tilted text. The confirmation shows order nu
 
 | Component | Spec |
 |---|---|
-| **Order button** | Lemon fill, green uppercase label, square, about 45px tall with 36px side padding, optional arrow |
+| **Main button** | Lemon fill, green uppercase label, square, about 45px tall with 36px side padding, optional arrow |
 | **Text link** | Green uppercase label with arrow. The arrow is nearly invisible in the reference; ours is full green |
 | **Current nav item** | 2px green outline, square, about 16px side padding |
 | **Food tile** | Photo on solid colour, close to square. Below: tilted name, card text, price **[ours]**, link |
@@ -242,9 +197,9 @@ Cream, one column, small header, no tilted text. The confirmation shows order nu
 | **Overlap object** | One cut-out per page, tilted, crossing a section edge. Must not cover text |
 | **Hours rows** | Day left, time right, no table lines |
 | **Social tiles** | Square icons: green on lemon in the social section, lemon on green in the footer |
-| **Back to top** | Green circle, cream chevron, thin lemon ring. Sits above the mobile order bar |
+| **Back to top** | Green circle, cream chevron, thin lemon ring. Sits above the cart button |
 | **Input [ours]** | Cream, 1px green border, square, label above. Errors use an icon and text |
-| **Mobile menu [ours]** | Full-screen cream, 28px green links, Order button at the bottom |
+| **Mobile menu [ours]** | Full-screen cream, 28px green links |
 
 **States [ours]:** on hover the lemon button turns green with a lemon label, and links underline. Keyboard focus is a 2px green outline, 2px away; over the hero photo it is white.
 
@@ -266,13 +221,13 @@ Cream, one column, small header, no tilted text. The confirmation shows order nu
 |---|---|
 | 1024px and up | 3-column tiles, full header, text beside photo |
 | 640–1023px | 2-column tiles, wordmark, menu button |
-| Under 640px | 1 column, photo above text, fixed order bar, one slogan line in the hero, smaller overlap object |
+| Under 640px | 1 column, photo above text, floating cart button, one slogan line in the hero, smaller overlap object |
 
 ---
 
 ## 9. What we need from the brief
 
-1. **Ordering:** own cart, delivery app, WhatsApp, phone, or no online ordering?
+1. **Ordering:** see the decisions listed in ORDERING-FLOW.md.
 2. **Menu:** items, descriptions, prices, currency, allergens.
 3. **Brand:** existing logo or colours? Any that conflict with this palette need a decision.
 4. **Slogan:** two or three short words for the tilted text.
@@ -285,13 +240,13 @@ Cream, one column, small header, no tilted text. The confirmation shows order nu
 
 ## 10. Build order and final check
 
-**Order:** tokens and font → header, footer, buttons → Home → Menu and item → Order → Story and Visit → checks.
+**Order:** tokens and font → header, footer, buttons → start screens → menu and item → address and cart → checkout → status → other pages → checks.
 
 Before calling a page done:
 
 - [ ] Page, header and footer are cream; text is green
 - [ ] Lemon text appears only over the hero photo or on green
-- [ ] Lemon buttons all lead to ordering
+- [ ] Every lemon button moves the order forward
 - [ ] Tilted text is short, and there is at least one per main page (not in ordering)
 - [ ] Corners are square, except back-to-top
 - [ ] Neighbouring food tiles have different colours
@@ -299,5 +254,5 @@ Before calling a page done:
 - [ ] Hero text is readable over the real photo at 360px and 1440px
 - [ ] Everything is visible with animation turned off
 - [ ] Works by keyboard, focus always visible
-- [ ] Order is one tap away on every page
+- [ ] The menu or cart is one tap away on every page
 - [ ] No placeholder text, prices or photos left
