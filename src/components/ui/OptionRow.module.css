@@ -76,7 +76,6 @@
 .detail {
   flex: none;
   max-width: 50%;
-  font-variant-numeric: tabular-nums;
   text-align: end;
 }
 
@@ -91,10 +90,6 @@
 .disabled {
   color: var(--forest-soft);
   cursor: not-allowed;
-}
-
-.disabled .label {
-  text-decoration: line-through;
 }
 
 .disabled .input {

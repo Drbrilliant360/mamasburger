@@ -3,6 +3,8 @@ import { cx } from "./cx";
 import { Icon } from "./Icon";
 import styles from "./Notice.module.css";
 
+const icons = { info: "info", error: "alert", success: "check" } as const;
+
 export function Notice({
   tone = "info",
   className,
@@ -11,7 +13,7 @@ export function Notice({
 }: { tone?: "info" | "error" | "success" } & ComponentProps<"div">) {
   return (
     <div role={tone === "error" ? "alert" : "status"} {...rest} className={cx(styles.notice, styles[tone], className)}>
-      <Icon name={tone === "success" ? "check" : "alert"} size={22} />
+      <Icon name={icons[tone]} size={22} />
       <div className={styles.body}>{children}</div>
     </div>
   );

@@ -20,7 +20,6 @@
   user-select: none;
   -webkit-user-select: none;
   transition:
-    transform 160ms var(--ease),
     background-color 160ms ease,
     color 160ms ease;
 }
@@ -70,6 +69,23 @@
   .text:hover:not(:disabled, [aria-disabled="true"]) {
     text-decoration-thickness: 2px;
   }
+}
+
+/*
+ * Press feedback is colour, not scale. A transform here would capture a
+ * stretched ::after that makes a whole card clickable, and lose the tap.
+ */
+.primary:active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--forest);
+  color: var(--lemon);
+  transition-duration: 0ms;
+}
+
+.outline:active:not(:disabled, [aria-disabled="true"]),
+.text:active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--lemon);
+  color: var(--forest);
+  transition-duration: 0ms;
 }
 
 .button:disabled {
@@ -122,12 +138,6 @@
 @keyframes pulse {
   50% {
     opacity: 0.35;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .button:active:not(:disabled, [aria-disabled="true"]) {
-    transform: scale(0.97);
   }
 }
 

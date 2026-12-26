@@ -82,9 +82,19 @@ export function Sheet({ open, onClose, title, children, footer, side = "bottom" 
   const titleId = useId();
 
   // `present` outlives `open` until the exit finishes. `session` gives each opening fresh content state.
-  const [{ wasOpen, present, session }, setState] = useState({ wasOpen: open, present: open, session: 0 });
+  const [{ wasOpen, present, session, shownSide }, setState] = useState({
+    wasOpen: open,
+    present: open,
+    session: 0,
+    shownSide: side,
+  });
   if (open !== wasOpen) {
-    setState({ wasOpen: open, present: true, session: open ? session + 1 : session });
+    setState({
+      wasOpen: open,
+      present: true,
+      session: open ? session + 1 : session,
+      shownSide: open ? side : shownSide,
+    });
   }
 
   useLayoutEffect(() => {
@@ -153,7 +163,7 @@ export function Sheet({ open, onClose, title, children, footer, side = "bottom" 
   return (
     <dialog
       ref={dialogRef}
-      className={cx(styles.sheet, side === "right" && styles.right)}
+      className={cx(styles.sheet, (open ? side : shownSide) === "right" && styles.right)}
       aria-labelledby={titleId}
       onCancel={(event) => {
         if (event.target !== event.currentTarget) return;

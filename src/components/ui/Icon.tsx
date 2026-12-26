@@ -43,6 +43,13 @@ const paths = {
       <circle cx="12" cy="16.5" r="1.1" fill="currentColor" stroke="none" />
     </>
   ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6" />
+      <circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof paths;

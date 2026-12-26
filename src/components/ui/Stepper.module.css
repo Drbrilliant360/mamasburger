@@ -2,6 +2,7 @@
   display: inline-flex;
   flex: none;
   align-items: center;
+  width: fit-content;
   border: 1px solid var(--forest);
 }
 
@@ -32,7 +33,6 @@
   min-width: 2.25rem;
   font-size: 1.125rem;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
   letter-spacing: 0;
   text-align: center;
 }
