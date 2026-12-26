@@ -31,7 +31,7 @@
   max-width: var(--container);
   margin-inline: auto;
   padding: 48px 16px;
-  color: var(--white);
+  color: var(--on-solid);
 }
 
 .words h2 {
@@ -44,7 +44,7 @@
 }
 
 .words a:focus-visible {
-  outline-color: var(--white);
+  outline-color: var(--on-solid);
 }
 
 @media (min-width: 640px) {

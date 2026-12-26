@@ -1,12 +1,13 @@
 .footer {
   margin-top: 64px;
-  padding: 16px max(16px, calc((100% - var(--container)) / 2 + 24px)) 32px;
-  background: var(--forest) url("/images/bg-felt.webp") 0 0 / 480px;
-  color: var(--cream);
+  padding: 16px max(16px, calc((100% - var(--container)) / 2 + 24px))
+    /* and room for whatever floats at the bottom */ calc(32px + var(--bar-room, 0px) + var(--contact-room, 0px));
+  background: var(--ink) url("/images/bg-felt.webp") 0 0 / 480px;
+  color: var(--on-solid);
 }
 
 .footer a:focus-visible {
-  outline-color: var(--cream);
+  outline-color: var(--on-solid);
 }
 
 .inner {

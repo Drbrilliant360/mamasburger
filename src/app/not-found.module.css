@@ -33,6 +33,7 @@
 }
 
 .plate .slogan {
+  color: var(--ink);
   position: relative;
   font-size: 1.875rem;
 }
