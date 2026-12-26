@@ -43,7 +43,7 @@ export interface MenuItemView extends MenuItem {
 
 export interface OpenStatus {
   open: boolean;
-  /** Short text for customers, such as "Open until 11:00 PM". */
+  /** Short text for customers, such as "Open until 12:00 AM". */
   label: string;
 }
 
