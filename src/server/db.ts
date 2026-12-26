@@ -1,5 +1,5 @@
 import Database from "better-sqlite3";
-import { mkdirSync } from "node:fs";
+import { closeSync, mkdirSync, openSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
 export type Db = Database.Database;
@@ -48,7 +48,11 @@ const migrations: string[] = [
 export const SCHEMA_VERSION = migrations.length;
 
 export function openDb(path: string): Db {
-  if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+  if (path !== ":memory:") {
+    mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+    // Names and addresses: a new file is readable only by us, even in a shared folder. SQLite copies this to its other files.
+    closeSync(openSync(path, "a", 0o600));
+  }
   const db = new Database(path);
   try {
     db.pragma("busy_timeout = 5000");

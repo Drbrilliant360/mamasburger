@@ -18,6 +18,8 @@ const MINUTE = 60_000;
  */
 export const limits = {
   createOrder: { name: "create", windowMs: 10 * MINUTE, max: 60, sharedMax: 300 },
+  /** Orders that would really reach the kitchen, so one person cannot flood it by changing the phone number. */
+  placed: { name: "placed", windowMs: 10 * MINUTE, max: 15, sharedMax: 100 },
   phone: { name: "phone", windowMs: 60 * MINUTE, max: 6, sharedMax: 6 },
   lookup: { name: "lookup", windowMs: MINUTE, max: 300, sharedMax: 3000 },
   cancel: { name: "cancel", windowMs: MINUTE, max: 30, sharedMax: 300 },

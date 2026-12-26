@@ -8,6 +8,6 @@ export const POST = route(async (request) => {
   hitClient(limits.createOrder, request);
   const input = parseOrder(await readJson(request));
   const key = parseIdempotencyKey(request.headers.get("idempotency-key"));
-  const { created, result } = createOrder(getDb(), input, key);
+  const { created, result } = createOrder(getDb(), input, key, request);
   return json(result, created ? 201 : 200);
 });

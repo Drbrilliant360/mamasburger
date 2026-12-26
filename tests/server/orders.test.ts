@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, statSync } from "node:fs";
+import { dirname } from "node:path";
 import Database from "better-sqlite3";
 import { describe, expect, it, vi } from "vitest";
 import { menuItems } from "@/data/menu";
@@ -238,6 +239,14 @@ describe("rate limits", () => {
     expect((await api.create({}, from("1.1.1.1, 9.9.9.9"))).status).toBe(429);
     expect((await api.create({}, from("9.9.9.9, 8.8.8.8"))).status).toBe(400);
   });
+  it("stops one address flooding the kitchen with a new phone number each time", async () => {
+    vi.stubEnv("TRUST_PROXY", "1");
+    const flood = (i: number, ip: string) => api.create(orderInput({ phone: `07120000${10 + i}` }), from(ip));
+    for (let i = 0; i < 15; i++) expect((await flood(i, "9.9.9.9")).status).toBe(201);
+    expect(await failure(await flood(15, "9.9.9.9"))).toMatchObject({ status: 429, code: "RATE_LIMITED" });
+    expect(count()).toBe(15);
+    expect((await flood(16, "8.8.8.8")).status).toBe(201);
+  });
   it("limits lookups and cancels", async () => {
     vi.stubEnv("TRUST_PROXY", "1");
     for (let i = 0; i < 300; i++) await api.get("x", from("9.9.9.9"));
@@ -255,6 +264,12 @@ describe("database file", () => {
     expect(pragma("user_version")).toBe(SCHEMA_VERSION);
     closeDb();
     expect((await api.get(token)).status).toBe(200);
+  });
+  it.skipIf(process.platform === "win32")("cannot be read by other users, even in a shared folder", () => {
+    const path = process.env.DATABASE_PATH!;
+    mkdirSync(dirname(path), { mode: 0o755 });
+    getDb();
+    for (const end of ["", "-wal", "-shm"]) expect(statSync(path + end).mode & 0o077).toBe(0);
   });
   it("refuses a database from a newer version", () => {
     getDb();

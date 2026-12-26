@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
+import { trustedHops } from "./src/server/client";
 
 const production = process.env.NODE_ENV === "production";
+
+// NEXT_PHASE is only set while building, so this shows when the server starts.
+if (production && !process.env.NEXT_PHASE && !trustedHops()) {
+  console.warn(
+    "\n[security] TRUST_PROXY IS NOT SET, or is not a number. All visitors share one limit, so one person can stop " +
+      "all orders and lock staff out of signing in. Set it before launch: see .env.example.\n",
+  );
+}
 
 const csp = [
   "default-src 'self'",
@@ -42,6 +51,9 @@ const config: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   serverExternalPackages: ["better-sqlite3"],
+  // Only our own photos, by plain names. Any other address would be fetched and written to the log as typed,
+  // line breaks included, so a stranger could forge log entries.
+  images: { localPatterns: [{ pathname: "/images/+([a-zA-Z0-9_-]).@(webp|avif|png|jpg)", search: "" }] },
   // When two rules set the same header, the later one wins.
   headers: async () => [
     { source: "/:path*", headers: common },

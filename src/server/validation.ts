@@ -5,7 +5,13 @@ import { invalid } from "./http";
 export const MAX_LINES = 30;
 export const textLimits = { name: 80, area: 100, addressDetails: 300, note: 500, lineNote: 200 } as const;
 
-/** Removes control characters, text-direction overrides and broken surrogates, then tidies spaces. */
+/** Something a person can see: not a space, an invisible character, a lone accent or the blank Braille pattern. */
+const VISIBLE = /[^\s\p{C}\p{M}\p{Default_Ignorable_Code_Point}\u2800]/u;
+
+/**
+ * Removes control characters, text-direction overrides and broken surrogates, then tidies spaces.
+ * Text with nothing visible in it counts as empty.
+ */
 export function cleanText(value: string, multiline = false): string {
   const text = value
     .replace(/\r\n?/g, "\n")
@@ -14,7 +20,7 @@ export function cleanText(value: string, multiline = false): string {
   const tidy = multiline
     ? text.replace(/[^\S\n]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n")
     : text.replace(/\s+/g, " ");
-  return tidy.trim();
+  return VISIBLE.test(tidy) ? tidy.trim() : "";
 }
 
 /** Tanzanian mobile numbers in any common form, as +255XXXXXXXXX. Null when it is not one. */

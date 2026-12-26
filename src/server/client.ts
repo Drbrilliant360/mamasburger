@@ -17,6 +17,8 @@ export function clientAddress(request: Request): string | null {
   const raw = request.headers.get("x-forwarded-for")?.split(",").at(-hops)?.trim();
   if (!raw) return null;
   const address = raw.replace(/^::ffff:(?=\d+\.)/i, "");
+  // This machine: the proxy did not pass on the visitor's address, and Next filled in the proxy's own.
+  if (address === "::1" || (isIP(address) === 4 && address.startsWith("127."))) return null;
   if (isIP(address) === 4) return address;
   // One IPv6 customer usually holds a whole /64, so count that as one caller.
   return isIP(address) === 6 ? network64(address) : null;

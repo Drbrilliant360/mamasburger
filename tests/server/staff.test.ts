@@ -195,6 +195,8 @@ describe("caller address", () => {
     expect(address("1.2.3.4, 5.6.7.8")).toBe("5.6.7.8");
     expect(address("::ffff:5.6.7.8")).toBe("5.6.7.8");
     expect(address("nonsense")).toBeNull();
+    // A proxy that forgets the header: everyone would look like one visitor with one small limit.
+    for (const own of ["127.0.0.1", "::ffff:127.0.0.1", "::1"]) expect(address(own)).toBeNull();
     expect(address()).toBeNull();
     expect(address("2001:db8:0:1:aaaa::1")).toBe(address("2001:DB8::1:bbbb:0:0:2"));
     vi.stubEnv("TRUST_PROXY", "2");

@@ -36,6 +36,14 @@ describe("text", () => {
 });
 
 describe("orders", () => {
+  it.each(["\u200b\u200b", "\u2060\u2060", "\u00ad\u00ad", "\u3164\u3164", "\u2800\u2800", "\u061c\u061c", "\u200d\u200d", "\u0301\u0301"])(
+    "refuses a name and area nobody can see: %j",
+    (blank) => {
+      const p = problem(() => parseOrder(orderInput({ name: blank, area: blank })));
+      expect(Object.keys(p.fields!).sort()).toEqual(["area", "name"]);
+    },
+  );
+
   it("normalises, and drops empty optional text", () => {
     const order = parseOrder(orderInput({ name: "  Asha  ", note: "  ", addressDetails: "" }));
     expect(order).toMatchObject({ name: "Asha", phone: "+255712345678" });

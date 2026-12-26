@@ -15,7 +15,7 @@ import type { Db } from "./db";
 import { openStatus } from "./hours";
 import { invalid, Problem } from "./http";
 import { soldOutIds } from "./menu";
-import { hit, limits } from "./rate-limit";
+import { hit, hitClient, limits } from "./rate-limit";
 
 interface Row {
   id: number;
@@ -93,6 +93,7 @@ export function createOrder(
   db: Db,
   input: CreateOrderInput,
   idempotencyKey: string,
+  request: Request,
   now = new Date(),
 ): { created: boolean; result: CreateOrderResponse } {
   const keyHash = sha256(idempotencyKey);
@@ -125,6 +126,7 @@ export function createOrder(
         throw new Problem(409, "CLOSED", `Sorry, we're closed right now. ${status.label.replace(/^Closed\W*/, "")}`.trim());
       }
       const { lines, total } = priceOrder(input, soldOutIds(db));
+      hitClient(limits.placed, request);
       hit(limits.phone, input.phone);
 
       const salt = randomBytes(32).toString("base64url");
