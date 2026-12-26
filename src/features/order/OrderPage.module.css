@@ -40,7 +40,11 @@
   justify-items: start;
   margin-inline: -16px;
   padding: 24px 16px;
-  background: var(--sage);
+  /* A strip of burger wrapper along the top. */
+  border-top: 56px solid transparent;
+  background:
+    linear-gradient(var(--sage), var(--sage)) padding-box,
+    url("/images/bg-wrapper.webp") 50% 0 / auto 160px border-box;
 }
 
 .page .message {

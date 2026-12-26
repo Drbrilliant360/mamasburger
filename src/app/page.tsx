@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { business } from "@/data/business";
 import { categories, menuItems } from "@/data/menu";
 import { Hero } from "@/features/menu/Hero";
+import { MealBand } from "@/features/menu/MealBand";
 import { MenuPage } from "@/features/menu/MenuPage";
 import { itemImages } from "@/features/menu/images";
 import { restaurantJsonLd } from "@/features/menu/jsonLd";
@@ -25,6 +26,7 @@ export default function Page() {
       <main id="main">
         <Hero />
         <MenuPage categories={categories} items={menuItems} images={itemImages()} />
+        <MealBand />
       </main>
       <SiteFooter />
     </>

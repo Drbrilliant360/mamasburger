@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -66,6 +67,7 @@ export function CheckoutPage() {
           <ButtonLink href="/" variant="primary">
             See the menu
           </ButtonLink>
+          <Image className={styles.plates} src="/images/bg-plates.webp" alt="" width={1600} height={1066} sizes="(min-width: 1200px) 1152px, 100vw" />
         </div>
       ) : (
         <CheckoutForm onPlaced={() => setPlaced(true)} />
